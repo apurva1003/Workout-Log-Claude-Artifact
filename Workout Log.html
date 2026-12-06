@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Workout Log</title>
+<style>
+:root{--bg:#f6f5f2;--cd:#fff;--tx:#1d1d1b;--mu:#77756f;--ln:#e4e2dc;--ac:#e85d04;--m0:#dcdad3;--bd:#eceae4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151514;--cd:#211f1e;--tx:#f0eee9;--mu:#9a978f;--ln:#34322f;--m0:#3a3835;--bd:#2c2a28}}
+:root[data-theme=dark]{--bg:#151514;--cd:#211f1e;--tx:#f0eee9;--mu:#9a978f;--ln:#34322f;--m0:#3a3835;--bd:#2c2a28}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:640px;margin:0 auto;padding:12px 12px 90px}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:10px 0}
+.r{display:flex;gap:8px;align-items:center;margin:6px 0}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px;width:100%;box-sizing:border-box;min-width:0}
+input.n{width:56px;flex:none;text-align:center}
+button{font:inherit;border:0;border-radius:10px;padding:9px 12px;cursor:pointer}
+.b{background:var(--ac);color:#fff;font-weight:600}.g{background:var(--bd);color:var(--tx)}
+.ch{display:inline-block;background:var(--bd);border-radius:8px;padding:2px 8px;font-size:12px;margin:2px}
+.cb.p{background:var(--ac);color:#fff}.cb.s{background:color-mix(in srgb,var(--ac) 35%,transparent)}
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.dh{font-size:11px;color:var(--mu)}
+.dy{padding:4px 0;background:transparent;color:var(--tx);border-radius:8px;min-height:42px}.dy small{display:block;font-size:12px;height:14px}
+.dy.wk{background:color-mix(in srgb,var(--ac) 18%,transparent)}.dy.td{outline:1.5px solid var(--ac)}.dy.sl{background:var(--ac);color:#fff}
+.mb{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}.mb span{width:84px}.mb u{flex:1;height:8px;background:var(--bd);border-radius:4px;overflow:hidden;display:block;text-decoration:none}.mb u i{display:block;height:100%;background:var(--ac)}.mb b{width:56px;text-align:right;font-weight:500}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav button{flex:1;background:none;color:var(--mu);font-size:10px;padding:6px 0;border-radius:0}#nav .on{color:var(--ac)}#nav span{display:block;font-size:19px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:9}
+.md{background:var(--cd);width:100%;max-height:88%;overflow:auto;border-radius:18px 18px 0 0;padding:16px;box-sizing:border-box;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto}
+.fl{flex:1;background:var(--bd);color:var(--tx);font-size:22px;padding:8px 2px}.fl small{display:block;font-size:9px}.fl.on{background:var(--ac);color:#fff}
+.big{font-size:34px;font-weight:700}.mu{color:var(--mu);font-size:13px}
+.q{border:0;background:none;font-style:italic;resize:none;text-align:center}
+h3,h4{margin:6px 0}.st.dn input{opacity:.55}.er{color:#d33;font-size:13px}svg{display:block;margin:0 auto}.toast{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));max-width:616px;margin:0 auto;background:var(--tx);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px;z-index:20}.toast button{margin-left:auto;background:var(--ac);color:#fff}.ed{background:#4a4a4a;color:#fff}.dl{background:#d62839;color:#fff}
+</style></head><body><div id="app"></div><div id="nav"></div><div id="mod"></div>
+<script>
+const MN={Ch:"Chest",Ba:"Back",Sh:"Shoulders",Bi:"Biceps",Tr:"Triceps",Fo:"Forearms",Co:"Core",Qu:"Quads",Ha:"Hamstrings",Gl:"Glutes",Ca:"Calves",Tp:"Traps"},MK=Object.values(MN);
+const D=`Bench Press|r|Ch|Tr,Sh|Lie flat, feet planted, shoulder blades pinched;Lower bar to mid-chest, elbows about 45°;Press up without bouncing
+Incline Dumbbell Press|r|Ch|Sh,Tr|Bench at 30°;Lower to upper chest, wrists stacked over elbows;Press up and squeeze
+Push-Up|r|Ch|Tr,Sh,Co|Hands under shoulders, body in a straight line;Lower chest to floor, elbows about 45°;Push up without sagging hips
+Cable Fly|r|Ch|Sh|Slight fixed elbow bend;Arc hands together in front of chest;Return slowly, feel the stretch
+Chest Dip|r|Ch|Tr,Sh|Lean forward slightly;Lower until shoulders reach elbow height;Press back up
+Pull-Up|r|Ba|Bi,Fo|Overhand grip just wider than shoulders;Pull chest to bar, elbows down;Lower fully under control
+Lat Pulldown|r|Ba|Bi|Sit tall, thighs locked under pad;Pull bar to upper chest;Control the way up
+Barbell Row|r|Ba|Bi,Tp,Ha|Hinge at hips, back flat;Pull bar to lower ribs;Lower slowly
+Seated Cable Row|r|Ba|Bi,Tp|Chest up, neutral spine;Pull handle to navel, squeeze shoulder blades;Do not swing
+One-Arm Dumbbell Row|r|Ba|Bi|One hand and knee on bench, back flat;Pull dumbbell to hip;Keep torso still
+Deadlift|r|Ha,Gl,Ba|Qu,Tp,Fo|Bar over mid-foot, back flat, chest up;Push the floor away, hips and shoulders rise together;Lock out, then lower under control
+Back Extension|r|Ba|Gl,Ha|Hips on pad, feet anchored;Lower torso with a flat back;Rise to a straight line, no overarching
+Overhead Press|r|Sh|Tr,Tp|Bar at collarbone, glutes tight;Press straight up, head moves through;Lock out overhead
+Lateral Raise|r|Sh||Slight elbow bend;Raise arms to shoulder height;Lower slowly, no swinging
+Rear Delt Fly|r|Sh|Tp,Ba|Hinge forward, back flat;Open arms wide, elbows soft;Squeeze rear delts
+Face Pull|r|Sh|Tp,Ba|Rope at face height;Pull toward face, elbows high;Rotate hands outward at the end
+Barbell Shrug|r|Tp|Fo|Hold bar at thighs, arms straight;Lift shoulders straight up;Pause, lower slowly
+Barbell Curl|r|Bi|Fo|Elbows pinned to sides;Curl up without swinging;Lower slowly
+Hammer Curl|r|Bi|Fo|Palms facing each other;Curl without moving elbows;Lower under control
+Triceps Pushdown|r|Tr||Elbows tucked at sides;Push down until arms are straight;Return slowly
+Skull Crusher|r|Tr||Lie flat, bar over forehead;Bend elbows only, upper arms still;Extend back to start
+Overhead Triceps Extension|r|Tr||Hold one dumbbell overhead;Lower behind head, elbows in;Extend up
+Close-Grip Bench Press|r|Tr|Ch,Sh|Hands shoulder-width;Keep elbows close to body;Press up
+Wrist Curl|r|Fo||Forearms on bench, palms up;Curl wrists up;Lower slowly
+Back Squat|r|Qu,Gl|Ha,Co|Bar on upper back, feet shoulder-width;Sit down and back, chest up;Drive up through midfoot
+Leg Press|r|Qu|Gl,Ha|Feet shoulder-width on platform;Lower until knees are about 90°;Press without locking knees
+Walking Lunge|r|Qu,Gl|Ha|Long stride, torso upright;Lower back knee near floor;Drive through front heel
+Bulgarian Split Squat|r|Qu,Gl|Ha|Rear foot on bench;Lower straight down;Drive up through front foot
+Leg Extension|r|Qu||Pad on lower shins;Extend until straight;Lower slowly
+Romanian Deadlift|r|Ha,Gl|Ba|Soft knees, push hips back;Bar slides down thighs, back flat;Drive hips forward to stand
+Leg Curl|r|Ha|Ca|Pad just above heels;Curl heels toward glutes;Lower slowly
+Hip Thrust|r|Gl|Ha|Upper back on bench, bar over hips;Drive hips up, squeeze glutes;Chin tucked, lower with control
+Standing Calf Raise|r|Ca||Balls of feet on an edge;Rise as high as possible;Lower to a deep stretch
+Plank|t|Co|Sh,Gl|Elbows under shoulders;Body in a straight line, glutes tight;Breathe, do not sag
+Side Plank|t|Co|Gl,Sh|Elbow under shoulder;Lift hips, body straight;Hold, then switch sides
+Crunch|r|Co||Knees bent, hands by ears;Curl ribs toward hips;Lower slowly
+Hanging Leg Raise|r|Co|Fo|Hang from bar, no swinging;Raise legs to hip height or higher;Lower slowly
+Cable Crunch|r|Co||Kneel with rope by head;Curl down, elbows toward knees;Return slowly
+Russian Twist|r|Co||Lean back slightly, back straight;Rotate torso side to side;Keep feet steady
+Dead Hang|t|Fo|Ba|Overhand grip on bar;Shoulders active, not shrugged;Hold
+Wall Sit|t|Qu|Gl|Back flat on wall;Thighs parallel to floor;Hold
+Farmer’s Carry|t|Fo|Tp,Co|Heavy weights at sides;Stand tall, shoulders back;Take steady steps
+Jump Rope|t|Ca|Sh,Fo|Light bounces on balls of feet;Turn rope with wrists;Stay relaxed`;
+const seed=()=>D.split("\n").map((l,i)=>{const p=l.split("|"),f=s=>s?s.split(",").map(k=>MN[k]):[];return{id:"p"+i,name:p[0],type:p[1],pri:f(p[2]),sec:f(p[3]),cues:p[4].split(";")}});
+const AC={orange:"#e85d04",green:"#2a9d5c",blue:"#2f6fed",pink:"#e6498f",red:"#d62839",yellow:"#d99a00",brown:"#8d5a3b",purple:"#7b4fd6"};
+const D2=`Dumbbell Bench Press|r|Ch|Tr,Sh|Dumbbells at chest, feet planted;Press up until arms are over shoulders;Lower slowly to chest level
+Incline Barbell Bench Press|r|Ch|Sh,Tr|Bench at 30°, shoulder blades pinched;Lower bar to upper chest;Press up
+Decline Bench Press|r|Ch|Tr|Secure legs, back flat on bench;Lower bar to lower chest;Press up
+Machine Chest Press|r|Ch|Tr,Sh|Handles at mid-chest height;Press forward until arms are straight;Return slowly
+Pec Deck Fly|r|Ch|Sh|Back flat on pad;Bring handles together in front of chest;Open slowly to chest line
+Dumbbell Fly|r|Ch|Sh|Soft elbows, dumbbells above chest;Open arms in a wide arc;Squeeze back up
+Low-to-High Cable Fly|r|Ch|Sh|Cables set low;Sweep hands up to chin height;Lower slowly
+Single-Arm Cable Chest Press|r|Ch|Tr,Sh,Co|Split stance, brace core;Press handle straight forward;Return without twisting
+Incline Push-Up|r|Ch|Tr,Sh|Hands on bench, body straight;Lower chest to bench;Push away
+Decline Push-Up|r|Ch|Sh,Tr|Feet on bench, body straight;Lower chest to floor;Press up
+Single-Arm Dumbbell Floor Press|r|Ch|Tr|Lie on floor with one dumbbell;Lower until upper arm touches floor;Press up
+Assisted Pull-Up Machine|r|Ba|Bi|Kneel on pad, wide grip;Pull chest to handles;Lower slowly
+Chin-Up|r|Ba|Bi|Palms facing you, shoulder-width;Pull chin over bar;Lower fully
+Close-Grip Lat Pulldown|r|Ba|Bi|Neutral handle, sit tall;Pull to upper chest;Control the return
+Single-Arm Lat Pulldown|r|Ba|Bi|Sit side-on to cable;Pull elbow to hip;Return slowly
+Machine Row|r|Ba|Bi,Tp|Chest on pad;Pull handles back and squeeze;Return slowly
+T-Bar Row|r|Ba|Bi,Tp|Hinge, back flat;Pull bar toward chest;Lower under control
+Dumbbell Row Both Arms|r|Ba|Bi,Tp|Hinge with dumbbells hanging;Row to lower ribs;Lower slowly
+Chest-Supported Dumbbell Row|r|Ba|Bi,Tp|Chest on incline bench;Row dumbbells to hips;Lower slowly
+Single-Arm Cable Row|r|Ba|Bi|Staggered stance, spine neutral;Pull handle to ribs;Return slowly
+Straight-Arm Pulldown|r|Ba|Tr|Arms straight, slight hinge;Sweep bar down to thighs;Return slowly
+Inverted Row|r|Ba|Bi,Co|Body straight under a bar;Pull chest to bar;Lower slowly
+Kettlebell Single-Arm Row|r|Ba|Bi|Hinge, one hand on bench;Row kettlebell to hip;Lower slowly
+Rack Pull|r|Ba|Gl,Tp,Ha|Bar at knee height on rack;Drive hips forward;Lock out, then lower
+Sumo Deadlift|r|Gl,Qu|Ha,Ba|Wide stance, toes out;Push floor away, chest up;Lock hips, lower
+Trap Bar Deadlift|r|Qu,Gl|Ha,Ba,Tp|Stand inside bar, neutral grip;Push floor away;Stand tall, lower
+Dumbbell Shoulder Press|r|Sh|Tr|Dumbbells at shoulders;Press overhead;Lower slowly
+Machine Shoulder Press|r|Sh|Tr|Seat at shoulder height;Press up;Return slowly
+Single-Arm Dumbbell Press|r|Sh|Tr,Co|Brace core, one dumbbell;Press overhead without leaning;Lower slowly
+Arnold Press|r|Sh|Tr|Palms toward you at chest;Rotate and press up;Reverse on the way down
+Kettlebell Overhead Press|r|Sh|Tr,Co|Rack kettlebell on forearm;Press straight up;Lower to rack
+Cable Lateral Raise Single Arm|r|Sh||Cable low, across body;Raise to shoulder height;Lower slowly
+Front Raise Dumbbell|r|Sh|Ch|Dumbbells at thighs;Raise to eye level;Lower slowly
+Reverse Pec Deck|r|Sh|Tp,Ba|Chest on pad;Open arms back;Return slowly
+Upright Row|r|Sh|Tp,Bi|Bar at thighs, shoulder-width grip;Pull to chest, elbows high;Lower slowly
+Pike Push-Up|r|Sh|Tr,Ch|Hips high, hands under shoulders;Lower head toward floor;Press up
+Dumbbell Shrug|r|Tp|Fo|Dumbbells at sides;Lift shoulders straight up;Lower slowly
+Dumbbell Curl|r|Bi|Fo|Elbows at sides;Curl up, palms up;Lower slowly
+Concentration Curl|r|Bi||Elbow on inner thigh;Curl to shoulder;Lower slowly
+Incline Dumbbell Curl|r|Bi||Lie back on incline bench;Curl without moving shoulders;Lower to a full stretch
+Preacher Curl Machine|r|Bi||Arms on pad;Curl up;Lower slowly
+Cable Curl|r|Bi|Fo|Bar on low cable;Curl with elbows still;Lower slowly
+Single-Arm Cable Curl|r|Bi||Face cable, elbow tucked;Curl to shoulder;Lower slowly
+EZ-Bar Curl|r|Bi|Fo|Grip the angled handles;Curl without swinging;Lower slowly
+Reverse Curl|r|Fo|Bi|Overhand grip;Curl with straight wrists;Lower slowly
+Dumbbell Kickback|r|Tr||Hinge, upper arm parallel to floor;Extend elbow back;Return slowly
+Single-Arm Cable Pushdown|r|Tr||Elbow tucked at side;Push down until straight;Return slowly
+Rope Pushdown|r|Tr||Rope at chest height;Push down and spread the ends;Return slowly
+Bench Dip|r|Tr|Ch,Sh|Hands on bench behind you;Lower until elbows reach 90°;Press up
+Diamond Push-Up|r|Tr|Ch,Sh|Hands form a diamond under chest;Lower chest to hands;Press up
+Machine Triceps Extension|r|Tr||Elbows on pads;Press handles down;Return slowly
+Goblet Squat|r|Qu,Gl|Co|Hold kettlebell at chest;Squat deep, chest up;Stand through midfoot
+Front Squat|r|Qu|Gl,Co|Bar on front shoulders, elbows high;Squat down staying upright;Drive up
+Hack Squat Machine|r|Qu|Gl|Back on pad, feet shoulder-width;Lower until thighs are parallel;Press up
+Smith Machine Squat|r|Qu,Gl|Ha|Bar on upper back;Sit down and back;Drive up
+Bodyweight Squat|r|Qu,Gl|Ha|Feet shoulder-width;Sit back and down;Stand tall
+Jump Squat|r|Qu,Gl|Ca|Squat to parallel;Jump explosively;Land softly
+Single-Leg Press|r|Qu|Gl,Ha|One foot on platform;Lower to about 90°;Press without locking knee
+Dumbbell Lunge|r|Qu,Gl|Ha|Dumbbells at sides;Step forward and lower;Push back up
+Reverse Lunge|r|Qu,Gl|Ha|Step back, lower knee;Keep torso upright;Push through front heel
+Barbell Lunge|r|Qu,Gl|Ha,Co|Bar on upper back;Step and lower;Drive up
+Step-Up Single Leg|r|Qu,Gl|Ha|Foot on box;Drive through heel to stand;Lower slowly
+Single-Leg Squat to Box|r|Qu,Gl|Co|Stand on one leg facing a box;Sit back to the box;Stand without momentum
+Single-Leg Extension|r|Qu||One leg on pad;Extend to straight;Lower slowly
+Dumbbell Romanian Deadlift|r|Ha,Gl|Ba|Dumbbells at thighs;Hinge hips back, back flat;Drive hips forward
+Single-Leg Romanian Deadlift|r|Ha,Gl|Co,Ba|Soft standing knee;Hinge as rear leg rises;Stand tall
+Kettlebell Swing|r|Gl,Ha|Ba,Co,Sh|Hinge, kettlebell between legs;Snap hips forward;Let it swing, repeat
+Stiff-Leg Deadlift|r|Ha|Gl,Ba|Nearly straight legs;Lower bar along legs;Rise by driving hips
+Seated Leg Curl|r|Ha|Ca|Pad above heels;Curl heels down and back;Return slowly
+Single-Leg Curl|r|Ha|Ca|Lie face down, one leg;Curl heel to glute;Lower slowly
+Nordic Hamstring Curl|r|Ha|Gl|Knees on pad, ankles anchored;Lower torso slowly;Push up with hands
+Glute Bridge|r|Gl|Ha|Lie on back, knees bent;Drive hips up;Lower slowly
+Single-Leg Glute Bridge|r|Gl|Ha|One foot planted, other leg raised;Drive hips up;Lower slowly
+Single-Leg Hip Thrust|r|Gl|Ha|Upper back on bench, one leg;Thrust hips up;Lower slowly
+Cable Glute Kickback|r|Gl|Ha|Strap on ankle, lean forward;Kick leg straight back;Return slowly
+Hip Abduction Machine|r|Gl||Sit tall, pads outside knees;Push legs apart;Return slowly
+Hip Adduction Machine|r|Gl||Pads inside knees;Squeeze legs together;Return slowly
+Kettlebell Sumo Squat|r|Qu,Gl|Ha|Wide stance, hold kettlebell;Squat deep;Stand tall
+Seated Calf Raise|r|Ca||Knees under pad;Rise on toes;Lower to a stretch
+Single-Leg Calf Raise|r|Ca||Stand on one foot on an edge;Rise high;Lower slowly
+Ab Wheel Rollout|r|Co|Sh|Kneel, brace core;Roll out without sagging;Pull back
+Bicycle Crunch|r|Co||Hands by ears;Alternate elbow to opposite knee;Move slowly
+Leg Raise|r|Co||Lie flat, hands under hips;Raise legs to 90°;Lower slowly
+Reverse Crunch|r|Co||Knees up, lie back;Curl hips off floor;Lower slowly
+Mountain Climber|t|Co|Sh,Qu|High plank;Drive knees to chest alternately;Keep hips low
+Hollow Hold|t|Co||Lie on back, press low back down;Lift shoulders and legs;Hold
+Dead Bug|r|Co||Arms up, knees at 90°;Lower opposite arm and leg;Keep back flat
+Pallof Press|r|Co|Sh|Cable at chest, stand side-on;Press out and resist rotation;Return slowly
+Cable Woodchop|r|Co|Sh|Cable high, feet wide;Pull diagonally down;Control the return
+Kettlebell Windmill|r|Co|Sh,Ha|Kettlebell overhead;Hinge to one side;Return tall
+Suitcase Carry Single Hand|t|Co|Fo,Tp|One heavy weight at side;Walk tall, no leaning;Switch hands
+Machine Crunch|r|Co||Hold handles at chest;Curl torso down;Return slowly
+Burpee|r|Qu,Ch|Sh,Co,Tr|Squat and kick back to plank;Do a push-up;Jump up
+Kettlebell Turkish Get-Up|r|Sh,Co|Gl,Qu|Lie holding kettlebell up;Rise to stand in steps;Reverse back down
+Battle Rope Waves|t|Sh|Co,Fo|Feet shoulder-width, slight squat;Alternate arm waves;Keep a steady rhythm
+Sled Push|t|Qu,Gl|Ca,Co|Lean in, arms straight;Drive with legs;Take short fast steps
+Rowing Machine|t|Ba,Qu|Ha,Bi|Drive with legs first;Lean back, pull to ribs;Reverse the motion
+Stationary Bike|t|Qu|Ha,Ca|Seat at hip height;Pedal steadily;Keep back straight
+Treadmill Run|t|Qu,Ha|Ca,Gl|Land under your hips;Keep arms relaxed;Breathe steadily
+Dumbbell Thruster|r|Qu,Sh|Gl,Tr|Dumbbells at shoulders;Squat then press overhead;Stand and lock out`;
+const seed2=()=>D2.split("\n").map((l,i)=>{const p=l.split("|"),f=s=>s?s.split(",").map(k=>MN[k]):[];return{id:"q"+i,name:p[0],type:p[1],pri:f(p[2]),sec:f(p[3]),cues:p[4].split(";")}});
+const D3=`Spin Bike Intervals|t|Qu|Ha,Ca,Gl|Seat at hip height;Alternate hard and easy efforts;Keep core steady
+Spin Bike Standing Climb|t|Qu,Gl|Ca,Ha|Add resistance and stand up;Hips back over the saddle;Smooth pedal strokes
+Recumbent Bike|t|Qu|Ha,Ca|Back supported, slight knee bend at the bottom;Pedal steadily;Breathe evenly
+Air Bike Intervals|t|Qu|Sh,Ba,Tr,Ha|Push and pull the handles with your legs;Sprint hard then recover;Stay upright
+Outdoor Cycling|t|Qu,Ha|Gl,Ca|Helmet on, saddle at hip height;Keep cadence steady;Relax shoulders and hands
+Single-Leg Cycling Drill|t|Qu|Ha,Gl|Unclip one foot on a trainer;Pedal smoothly with one leg;Switch legs
+Agility Ladder Quick Feet|t|Ca,Qu|Gl|Lay the ladder flat;One foot in each square, fast;Stay on the balls of your feet
+Agility Ladder Ickey Shuffle|t|Ca,Qu|Gl,Co|Move sideways through the squares;Step in, in, out pattern;Keep hips low
+Agility Ladder Lateral In-Out|t|Gl,Qu|Ca|Face the side of the ladder;Step both feet in then out;Move down the ladder
+Agility Ladder Single-Leg Hops|t|Ca,Qu|Gl|Hop through each square on one leg;Land softly;Switch legs each pass
+Stair Climber|t|Qu,Gl|Ca,Ha|Light hands on rails;Step fully on each stair;Keep torso upright
+Stair Climber Side Steps|t|Gl,Qu|Ca|Face sideways;Step across each stair;Switch sides halfway
+Stair Running|t|Qu,Gl|Ca|Pick a safe flight of stairs;Run up, walk down;Drive knees up
+Vertical Climber Machine|t|Ba,Qu|Sh,Bi,Co|Grip handles, feet on pedals;Alternate arms and legs;Keep a steady pace
+SkiErg|t|Ba,Co|Tr,Sh,Qu|Reach high, hinge at hips;Pull handles down fast;Snap back up tall
+Air Runner Treadmill|t|Qu,Ha|Ca,Gl|Lean slightly forward;Drive the belt with your legs;Keep a quick cadence
+BikeErg|t|Qu|Ha,Ca|Set seat at hip height;Spin at a steady cadence;Keep upper body quiet
+Sled Pull|t|Ha,Gl|Ba,Qu,Fo|Face the sled, grip the rope;Walk backward pulling hand over hand;Keep chest up
+Wall Ball|r|Qu,Sh|Gl,Tr,Co|Hold ball at chest;Squat then throw to the target;Catch and flow into the next squat
+Box Jump|r|Qu,Gl|Ca|Stand an arm’s length from the box;Swing arms and jump up;Step down
+GHD Sit-Up|r|Co|Qu|Lock feet, hips on pad;Lower back with control;Sit up to touch toes
+GHD Back Extension|r|Ba,Gl|Ha|Hips on pad, feet locked;Lower torso;Raise to a straight line
+GHD Hip Extension|r|Gl,Ha|Ba|Hips on pad, torso hanging;Drive hips up;Squeeze glutes at the top
+Kipping Pull-Up|r|Ba|Bi,Co,Fo|Hang from the bar;Swing from hollow to arch;Pull chin over bar
+Toes-to-Bar|r|Co|Fo,Ba|Hang from the bar;Swing then raise toes to bar;Control the descent
+Medicine Ball Slam|r|Co,Sh|Ba,Tr|Hold ball overhead;Slam it to the floor with force;Catch and repeat
+Barbell Thruster|r|Qu,Sh|Gl,Tr,Co|Bar in front rack;Squat deep then press up;Lock out overhead
+Power Clean|r|Gl,Ha,Tp|Qu,Sh,Ba,Fo|Bar at mid-shin, back flat;Explode hips and shrug;Catch bar on front shoulders
+Double-Under|t|Ca|Sh,Fo|Rope passes twice per jump;Small fast wrist turns;Land softly on toes
+Sandbag Carry|t|Co,Qu|Ba,Fo|Hug the bag to your chest;Walk with tall posture;Take short steps`;
+const seed3=()=>D3.split("\n").map((l,i)=>{const p=l.split("|"),f=s=>s?s.split(",").map(k=>MN[k]):[];return{id:"x"+i,name:p[0],type:p[1],pri:f(p[2]),sec:f(p[3]),cues:p[4].split(";")}});
+const D4=`Inner Thigh Machine (Adductor)|r|Gl|Qu|Sit tall, pads inside knees;Squeeze legs together;Return slowly
+Outer Thigh Machine (Abductor)|r|Gl||Sit tall, pads outside knees;Push legs apart;Return slowly
+Machine Lateral Raise|r|Sh||Arms against pads, elbows at sides;Raise arms to shoulder height;Lower slowly
+Machine Bench Press|r|Ch|Tr,Sh|Adjust seat so handles sit at mid-chest;Press forward until arms are straight;Return slowly
+Machine Incline Chest Press|r|Ch|Sh,Tr|Handles at upper chest height;Press up and forward;Return slowly
+Machine Decline Chest Press|r|Ch|Tr|Handles at lower chest height;Press down and forward;Return slowly
+Machine Single-Arm Chest Press|r|Ch|Tr,Sh|One handle at mid-chest;Press forward without twisting;Return slowly
+Smith Machine Bench Press|r|Ch|Tr,Sh|Bench under bar, shoulder blades pinched;Unrack and lower to mid-chest;Press up
+Smith Machine Incline Press|r|Ch|Sh,Tr|Bench at 30°;Lower to upper chest;Press up
+Machine Weighted Squat|r|Qu,Gl|Ha|Shoulders under pads, feet shoulder-width;Squat until thighs are parallel;Drive up through midfoot
+Pendulum Squat Machine|r|Qu|Gl|Back on pad, feet low on platform;Lower deep with control;Press up
+Belt Squat Machine|r|Qu,Gl|Ha|Belt around hips, stand on platforms;Squat down, torso upright;Drive up
+Smith Machine Lunge|r|Qu,Gl|Ha|Bar on upper back, one foot forward;Lower back knee;Drive up
+Smith Machine Romanian Deadlift|r|Ha,Gl|Ba|Bar at thighs, soft knees;Hinge back along the bar path;Drive hips forward
+Smith Machine Hip Thrust|r|Gl|Ha|Upper back on bench, bar over hips;Thrust hips up;Lower slowly
+Smith Machine Shoulder Press|r|Sh|Tr|Bench upright, bar at chin;Press overhead;Lower to chin
+Smith Machine Calf Raise|r|Ca||Balls of feet on a block under the bar;Rise high;Lower to a stretch
+Smith Machine Shrug|r|Tp|Fo|Bar at thighs;Lift shoulders straight up;Lower slowly
+Machine Hip Thrust|r|Gl|Ha|Back on pad, belt over hips;Drive hips up;Lower slowly
+Machine Glute Kickback|r|Gl|Ha|Chest on pad, foot on plate;Push leg back;Return slowly
+Machine Standing Calf Raise|r|Ca||Shoulders under pads;Rise on toes;Lower to a stretch
+Machine Leg Press Calf Raise|r|Ca||Toes on bottom of platform;Press through toes;Lower to a stretch
+Machine Pullover|r|Ba|Tr,Ch|Elbows on pads;Sweep handle down toward hips;Return slowly
+Plate-Loaded Lat Pulldown|r|Ba|Bi|Adjust thigh pad;Pull handles to upper chest;Return slowly
+Machine Single-Arm Row|r|Ba|Bi,Tp|Chest on pad, one handle;Row to hip;Return slowly
+Machine Seated Dip|r|Tr|Ch,Sh|Handles by hips;Press down until arms are straight;Return slowly
+Machine Biceps Curl|r|Bi||Arms on pad;Curl handles up;Lower slowly
+Machine Shrug|r|Tp|Fo|Hold handles at sides;Lift shoulders straight up;Lower slowly
+Machine Back Extension|r|Ba|Gl,Ha|Hips on pad, feet set;Lower torso;Rise to a straight line
+Machine Torso Rotation|r|Co||Sit tall, pad against arms;Rotate torso side to side;Move slowly
+Machine Standing Hamstring Curl|r|Ha|Ca|Stand facing machine, pad behind heel;Curl heel to glute;Lower slowly`;
+const seed4=()=>D4.split("\n").map((l,i)=>{const p=l.split("|"),f=s=>s?s.split(",").map(k=>MN[k]):[];return{id:"y"+i,name:p[0],type:p[1],pri:f(p[2]),sec:f(p[3]),cues:p[4].split(";")}});
+const D5=`Hip Extension Bench (45° Back Extension)|r|Gl,Ha|Ba|Hips on the pad, feet locked;Lower torso with a flat back;Squeeze glutes to rise to a straight line
+Single-Leg Hip Extension Bench|r|Gl,Ha|Ba|One foot anchored, other leg raised;Lower with control;Drive up and squeeze the glute
+Overhead Dumbbell Triceps Extension Both Hands|r|Tr||Hold one dumbbell with both hands overhead;Lower behind head, elbows in;Extend to straight
+Single-Arm Overhead Dumbbell Triceps Extension|r|Tr||Hold one dumbbell in one hand overhead;Lower behind head, elbow pointing up;Extend to straight
+Cable Overhead Triceps Extension|r|Tr||Face away from the cable, rope behind head;Extend arms forward and up;Return slowly
+Single-Arm Cable Overhead Extension|r|Tr||Face away, handle behind head;Extend the arm overhead;Return slowly
+V-Bar Pushdown|r|Tr||Elbows tucked at sides;Push down until arms are straight;Return slowly
+Straight-Bar Pushdown|r|Tr||Grip bar shoulder-width;Push down, elbows fixed;Return slowly
+Reverse-Grip Cable Pushdown|r|Tr|Fo|Underhand grip, elbows tucked;Push down to straight;Return slowly
+Cable Triceps Kickback|r|Tr||Hinge forward, upper arm parallel to floor;Extend the arm back;Return slowly
+Dumbbell Skull Crusher|r|Tr||Lie flat, dumbbells above chest;Bend elbows to lower toward head;Extend back up
+EZ-Bar Skull Crusher|r|Tr||Lie flat, EZ-bar above chest;Lower toward forehead;Extend back up
+Incline Dumbbell Skull Crusher|r|Tr||Bench at 30°;Lower dumbbells behind head;Extend up
+JM Press|r|Tr|Ch,Sh|Close grip on a barbell;Lower bar toward chin and chest;Press back up
+Tate Press|r|Tr||Lie flat, dumbbells above chest;Bend elbows so dumbbells touch chest;Extend up
+Parallel Bar Triceps Dip|r|Tr|Ch,Sh|Stay upright, elbows back;Lower until elbows reach 90°;Press up
+Close-Grip Push-Up|r|Tr|Ch,Sh|Hands under shoulders, elbows tight;Lower chest to floor;Press up
+Smith Machine Close-Grip Bench Press|r|Tr|Ch,Sh|Hands shoulder-width on the bar;Lower to lower chest;Press up
+Kettlebell Overhead Triceps Extension|r|Tr||Hold kettlebell by the horns overhead;Lower behind head;Extend up
+Resistance Band Pushdown|r|Tr||Anchor band high, elbows tucked;Push down to straight;Return slowly
+Single-Arm Dumbbell Kickback|r|Tr||One hand on bench, upper arm parallel to floor;Extend the elbow back;Return slowly
+Warm-Up: General (5 min)|t|||Start light and build effort gradually;Move every major joint;Finish breathing slightly heavier
+Warm-Up: Jumping Jacks|t|||Land softly on the balls of your feet;Keep a steady rhythm;Arms fully overhead
+Warm-Up: Light Jog|t|||Easy conversational pace;Relaxed shoulders;Land under your hips
+Warm-Up: High Knees|t|||Drive knees to hip height;Pump your arms;Stay on your toes
+Warm-Up: Arm Circles|t|||Arms out to the sides;Small circles growing larger;Switch direction halfway
+Warm-Up: Leg Swings|t|||Hold a support;Swing the leg front to back;Switch legs halfway
+Warm-Up: Bodyweight Squats|t|||Feet shoulder-width;Sit back and down;Stand tall
+Warm-Up: Band Pull-Aparts|t|||Hold band at chest height;Pull apart to your sides;Control the return
+Mobility: Hip 90/90|t|||Sit with both knees bent at 90°;Rotate legs side to side;Keep torso tall
+Mobility: World’s Greatest Stretch|t|||Lunge forward, hand inside the foot;Rotate chest up toward the sky;Switch sides
+Mobility: Cat-Cow|t|||On hands and knees;Alternate arching and rounding the back;Move with your breath
+Mobility: Thoracic Rotations|t|||On hands and knees, hand behind head;Rotate elbow up to the ceiling;Switch sides
+Mobility: Shoulder Dislocates (band)|t|||Hold a band wide;Raise overhead and behind you;Keep arms straight
+Mobility: Ankle Circles|t|||Lift one foot;Draw slow circles with your toes;Switch direction and foot
+Mobility: Hip Circles|t|||Stand on one leg;Lift the knee and circle outward;Switch direction and leg
+Mobility: Deep Squat Hold|t|||Feet shoulder-width, toes out;Sit down between your heels;Keep chest up and heels down
+Cool Down: Easy Walk|t|||Walk at a relaxed pace;Let your heart rate drop gradually;Breathe slowly
+Cool Down: Light Cycling|t|||Use low resistance;Spin gently;Breathe slowly
+Cool Down: Deep Breathing|t|||Sit or lie down comfortably;Inhale through the nose for 4 counts;Exhale slowly for 6 counts
+Stretch: Hamstring|t|||Heel on a low surface, leg straight;Hinge forward with a flat back;Hold without bouncing
+Stretch: Quad|t|||Stand on one leg, pull heel to glute;Keep knees together;Hold, then switch
+Stretch: Hip Flexor|t|||Kneel on one knee;Tuck pelvis and shift forward;Hold, then switch
+Stretch: Chest Doorway|t|||Forearm on a door frame;Step through gently;Hold, then switch
+Stretch: Lat|t|||Hold a rack overhead;Sit hips back, chest down;Hold
+Stretch: Triceps|t|||Reach hand down your back;Press elbow gently with the other hand;Hold, then switch
+Stretch: Cross-Body Shoulder|t|||Pull one arm across the chest;Keep shoulders down;Hold, then switch
+Stretch: Calf|t|||Hands on a wall, one foot back;Press the heel down;Hold, then switch
+Stretch: Glute (Figure Four)|t|||Lie on back, ankle on opposite knee;Pull legs toward chest;Hold, then switch
+Stretch: Child’s Pose|t|||Kneel and sit back on heels;Reach arms forward;Breathe and relax
+Stretch: Pigeon Pose|t|||Front shin across the mat;Fold forward over the leg;Hold, then switch
+Stretch: Cobra|t|||Lie face down, hands under shoulders;Press chest up, hips down;Hold gently
+Stretch: Neck|t|||Tilt ear toward shoulder;Use light hand pressure;Hold, then switch`;
+const seed5=()=>D5.split("\n").map((l,i)=>{const p=l.split("|"),f=s=>s?s.split(",").map(k=>MN[k]):[];return{id:"z"+i,name:p[0],type:p[1],pri:f(p[2]),sec:f(p[3]),cues:p[4].split(";")}});
+const EQL=["Barbell","Dumbbell","Kettlebell","Machine","Smith machine","Cable","Bodyweight","Band","Other"];
+const EQN=[["Smith machine",/smith/i],["Machine",/machine|pec deck|leg press|leg extension|leg curl|hack squat|lat pulldown|assisted pull|pendulum|belt squat|sled|stair climber|treadmill|rowing|bike|skierg|air runner|vertical climber|hip extension bench|ghd|abduction|adduction/i],["Band",/band/i],["Cable",/cable|pushdown|pulldown|face pull|pallof|woodchop/i],["Kettlebell",/kettlebell|goblet/i],["Dumbbell",/dumbbell|arnold|hammer curl|concentration|lateral raise|rear delt fly|wrist curl|overhead triceps extension|kickback|farmer/i],["Barbell",/barbell|bench press|deadlift|back squat|front squat|overhead press|rack pull|ez-bar|t-bar|skull crusher|hip thrust|upright row|power clean|thruster|jm press/i],["Bodyweight",/push-up|pull-up|chin-up|dip|plank|crunch|wall sit|burpee|jump|squat|lunge|bridge|dead hang|mountain|hollow|dead bug|leg raise|rollout|nordic|inverted|toes-to-bar|stretch|mobility|warm-up|cool down|step-up|russian twist|pike/i]];
+const eqOf=e=>e.eq||(EQN.find(([n,r])=>r.test(e.name))||["Other"])[0];
+const exm=(e,q)=>{const h=(e.name+" "+e.pri.join(" ")+" "+e.sec.join(" ")+" "+eqOf(e)).toLowerCase();return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>h.includes(w))};
+const PL={Push:["Bench Press","Overhead Press","Incline Dumbbell Press","Lateral Raise","Triceps Pushdown"],Pull:["Pull-Up","Barbell Row","Lat Pulldown","Face Pull","Barbell Curl"],Legs:["Back Squat","Romanian Deadlift","Leg Press","Leg Curl","Standing Calf Raise","Plank"]};
+let S;try{S=JSON.parse(localStorage.getItem("wl1"))}catch(e){}
+if(!S||!S.ex){S={ex:seed(),rt:[],logs:[],rest:[],quote:"",songs:[],cfg:{unit:"kg",wk:10},sess:null};S.rt=Object.entries(PL).map(([n,a],i)=>({id:"r"+i,name:n,day:"",items:a.map(x=>S.ex.find(e=>e.name==x)).map(e=>({ex:e.id,sets:3,reps:e.type=="t"?45:10}))}))}
+const norm=()=>{S.cfg=Object.assign({unit:"kg",wk:10,th:"auto",ws:0,ds:3,dr:10,ac:"orange"},S.cfg);S.body=S.body||[];S.songs=S.songs||[];S.rest=S.rest||[];S.places=S.places||["Gym","Home","Park","Lake","Society gym"];if(!S.seeded5){S.seeded5=1;seed5().forEach(e=>{if(!S.ex.some(x=>x.id==e.id))S.ex.push(e)})}if(!S.seeded4){S.seeded4=1;seed4().forEach(e=>{if(!S.ex.some(x=>x.id==e.id))S.ex.push(e)})}if(!S.seeded3){S.seeded3=1;seed3().forEach(e=>{if(!S.ex.some(x=>x.id==e.id))S.ex.push(e)})}if(!S.seeded2){S.seeded2=1;seed2().forEach(e=>{if(!S.ex.some(x=>x.id==e.id))S.ex.push(e)})}};norm();
+const save=()=>{try{localStorage.setItem("wl1",JSON.stringify(S))}catch(e){}};
+const applyTh=()=>{const r=document.documentElement;r.style.setProperty("--ac",AC[S.cfg.ac]||AC.orange);S.cfg.th=="auto"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",S.cfg.th)};
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0"),ds=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),pd=s=>new Date(s+"T12:00:00"),TD=()=>ds(new Date());
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)},wo=d=>S.cfg.ws?d:(d+6)%7,mon=s=>addD(s,-wo(pd(s).getDay())),exOf=id=>S.ex.find(e=>e.id==id),uid=()=>Math.random().toString(36).slice(2,9);
+const F=[["😣","Very bad"],["🙁","Bad"],["😐","Okay"],["🙂","Good"],["😄","Very good"]],DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+let tab="home",V=null,MD=null,DR,DE,tm=null,FEEL=3,FN="",WQ="",WM="",AX="",RS=0,sel=TD(),cm=[new Date().getFullYear(),new Date().getMonth()];
+/* body diagram */
+const FR=[["Shoulders","e",32,24,6,5,1],["Chest","e",43,31,8,6.5,1],["Biceps","e",27,37,3.8,8,1],["Forearms","e",24,53,3.3,9,1],["Core","r",40,40,20,22],["Quads","e",43,78,7.5,15,1],["Calves","e",42,99,4.5,8,1]];
+const BK=[["Traps","e",50,21,11,5],["Shoulders","e",32,24,6,5,1],["Back","e",43,40,9,12,1],["Triceps","e",27,37,3.8,8,1],["Forearms","e",24,53,3.3,9,1],["Glutes","e",44,64,8,7,1],["Hamstrings","e",43,82,7,13,1],["Calves","e",42,99,4.5,8,1]];
+function fig(mp,sm){const col=m=>{const v=mp[m]||0;return v?`color-mix(in srgb,var(--ac) ${Math.round(30+70*v)}%,transparent)`:"var(--m0)"};
+const sh=(L,ox)=>L.map(([m,t,a,b,c,d,mi])=>{const f=col(m);if(t=="r")return`<rect x="${a+ox}" y="${b}" width="${c}" height="${d}" rx="5" fill="${f}"/>`;let o="";for(const x of mi?[a,100-a]:[a])o+=`<ellipse cx="${x+ox}" cy="${b}" rx="${c}" ry="${d}" fill="${f}"/>`;return o}).join("");
+const base=ox=>`<circle cx="${50+ox}" cy="9" r="6" fill="var(--bd)"/><rect x="${35+ox}" y="17" width="30" height="46" rx="9" fill="var(--bd)"/>`;
+return`<svg viewBox="0 0 200 114" style="width:100%;max-width:${sm?220:320}px">${base(0)}${sh(FR,0)}${base(100)}${sh(BK,100)}<text x="50" y="113" font-size="6" text-anchor="middle" fill="var(--mu)">FRONT</text><text x="150" y="113" font-size="6" text-anchor="middle" fill="var(--mu)">BACK</text></svg>`}
+const load=its=>{const m={};its.forEach(it=>{const n=it.sets.length;it.pri.forEach(k=>m[k]=(m[k]||0)+n);it.sec.forEach(k=>m[k]=(m[k]||0)+n/2)});return m};
+const nrm=m=>{const x=Math.max(0,...Object.values(m)),o={};for(const k in m)o[k]=x?m[k]/x:0;return o};
+const mbars=m=>Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class=mb><span>${k}</span><u><i style="width:${v/Math.max(...Object.values(m))*100}%"></i></u><b>${+v.toFixed(1)} sets</b></div>`).join("");
+function streak(){const W=new Set(S.logs.map(l=>l.date)),R=new Set(S.rest),all=[...W,...R].sort();if(!all.length)return[0,0];let run=0,best=0,t=TD();for(let d=all[0];d<=t;d=addD(d,1)){if(W.has(d)){run++;best=Math.max(best,run)}else if(!R.has(d)&&d<t)run=0}return[run,best]}
+/* calendar */
+function cal(){const[y,m]=cm,off=wo(new Date(y,m,1).getDay()),n=new Date(y,m+1,0).getDate(),by={};S.logs.forEach(l=>(by[l.date]=by[l.date]||[]).push(l));
+let c=(S.cfg.ws?["S","M","T","W","T","F","S"]:["M","T","W","T","F","S","S"]).map(x=>`<b class=dh>${x}</b>`).join("")+"<i></i>".repeat(off);
+for(let d=1;d<=n;d++){const k=y+"-"+pad(m+1)+"-"+pad(d),ls=by[k],r=S.rest.includes(k),mk=ls?F[Math.round(ls.reduce((a,l)=>a+l.feel,0)/ls.length)-1][0]:r?"😴":"";c+=`<button class="dy${k==sel?" sl":""}${k==TD()?" td":""}${ls?" wk":""}" onclick="A('sel','${k}')">${d}<small>${mk}</small></button>`}
+const ls=by[sel]||[],rs=S.rest.includes(sel);let dt=`<h4>${pd(sel).toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"})}</h4>`;
+ls.forEach(l=>{dt+=logCard(l,0,1)});[].forEach(l=>{dt+=`<div class=c><b>${esc(l.name)}</b> · ${l.dur} min · ${F[l.feel-1][0]} ${F[l.feel-1][1]}<div>${Object.keys(load(l.items)).map(k=>`<span class=ch>${k}</span>`).join("")}</div>${l.note?`<p>💬 ${esc(l.note)}</p>`:""}${l.items.filter(i=>i.note).map(i=>`<div class=mu>${esc(i.name)}: ${esc(i.note)}</div>`).join("")}</div>`});
+if(!ls.length)dt+=`<p class=mu>${rs?"Rest day":"No workout logged."}</p>`;
+if(sel<=TD())dt+=`<button class=g onclick="A('pastlog','${sel}')">＋ Log workout here</button> `;if(!ls.length&&sel<=TD())dt+=`<button class=g onclick="A('rest','${sel}')">${rs?"Unmark rest day":"Mark as rest day"}</button>`;
+return`<div class=r><button class=g onclick="A('mv',-1)">‹</button><b style=flex:1;text-align:center>${new Date(y,m,1).toLocaleDateString(undefined,{month:"long",year:"numeric"})}</b><button class=g onclick="A('mv',1)">›</button></div><div class=g7>${c}</div>${dt}`}
+function week(){const w0=mon(TD()),mp=load(S.logs.filter(l=>l.date>=w0).flatMap(l=>l.items)),t=S.cfg.wk,pr={};MK.forEach(k=>pr[k]=Math.min(1,(mp[k]||0)/t));
+return`<div class=c><h3>This week</h3>${fig(pr,1)}${MK.map(k=>`<div class=mb><span>${k}</span><u><i style="width:${pr[k]*100}%"></i></u><b>${+(mp[k]||0).toFixed(1)}/${t}</b></div>`).join("")}<p class=mu>Left to hit: ${MK.filter(k=>!mp[k]).join(", ")||"every muscle group 🎉"}</p></div>`}
+function home(){const[cu,bs]=streak(),td=TD(),done=S.logs.some(l=>l.date==td),rs=S.rest.includes(td);
+return`<div class=c><textarea class=q rows=2 placeholder="Write your own motivational quote…" onchange="S.quote=this.value;save()">${esc(S.quote)}</textarea></div>
+<div class=r><button class=b style=flex:1 onclick="A('pick')">${S.sess?"▶ Resume workout":"▶ Start routine"}</button>${S.sess?`<button class=g onclick="A('cx')">✕ Cancel</button>`:""}${done?"":`<button class=g onclick="A('rest','${td}')">${rs?"Rest day ✓":"😴 Rest day"}</button>`}</div>
+<div class=c><div class=r><div class=big>🔥 ${cu}</div><div class=mu>day streak · best ${bs}<br>rest days keep it alive but aren’t counted</div></div></div><div class=c>${cal()}</div>${week()}`}
+/* workouts */
+const wlist=()=>S.ex.filter(e=>(!WQ||exm(e,WQ))&&(!WM||e.pri.includes(WM)||e.sec.includes(WM))).sort((a,b)=>a.name.localeCompare(b.name)).map(e=>`<div class="c r" onclick="A('info','${e.id}')"><div style=flex:1><b>${esc(e.name)}</b><div class=mu>${esc(e.pri.join(", ")||"General")} · ${eqOf(e)}${e.type=="t"?" · timed":""}</div></div>›</div>`).join("")||`<p class=mu>No matches</p>`;
+const wkv=()=>`<div class=r><input placeholder="Search ${S.ex.length} workouts" value="${esc(WQ)}" oninput="WQ=this.value;$('#wl').innerHTML=wlist()"><button class=b onclick="A('edex')">＋</button></div><select onchange="WM=this.value;$('#wl').innerHTML=wlist()"><option value="">All muscles</option>${MK.map(k=>`<option${WM==k?" selected":""}>${k}</option>`).join("")}</select><div id=wl>${wlist()}</div>`;
+function info(id){const e=exOf(id);if(!e)return"";const mp={};e.sec.forEach(k=>mp[k]=.45);e.pri.forEach(k=>mp[k]=1);return`<h3>${esc(e.name)}</h3>${fig(mp)}<p><b>Primary:</b> ${e.pri.join(", ")||"None (general)"}<br><b>Equipment:</b> ${eqOf(e)}<br><b>Secondary:</b> ${e.sec.join(", ")||"—"}${e.type=="t"?"<br><b>Timed exercise</b>":""}</p><h4>How to do it</h4><ol>${e.cues.map(c=>`<li>${esc(c)}</li>`).join("")}</ol><div class=r><button class=ed onclick="A('edex','${e.id}')">Edit</button><button class=g onclick="A('x')">Close</button></div>`}
+function edex(){const chips=MK.map(k=>`<button class="ch cb${DE.pri.includes(k)?" p":DE.sec.includes(k)?" s":""}" onclick="A('ctog','${k}')">${k}</button>`).join("");
+return`<h3>${DE.id?"Edit":"Add"} workout</h3><input placeholder="Name" value="${esc(DE.name)}" onchange="DE.name=this.value"><div class=r><select onchange="DE.type=this.value"><option value=r${DE.type=="r"?" selected":""}>Sets × reps</option><option value=t${DE.type=="t"?" selected":""}>Timed</option></select><select onchange="DE.eq=this.value"><option value="">Equipment (auto)</option>${EQL.map(q=>`<option${DE.eq==q?" selected":""}>${q}</option>`).join("")}</select></div><p class=mu>Tap muscles: once = primary (dark), twice = secondary (light), thrice = off. Muscles are optional: leave all off for warm-ups, stretching and similar.</p>${chips}<textarea rows=4 placeholder="How to do it, one step per line" onchange="DE.cues=this.value">${esc(DE.cues)}</textarea><div class=er id=er></div><div class=r><button class=b onclick="A('svex')">Save</button>${DE.id?`<button class=dl onclick="A('dlex','${DE.id}')">Delete</button>`:""}<button class=g onclick="A('x')">Cancel</button></div>`}
+/* routines */
+const rtv=()=>`<div class=r><button class=b style=flex:1 onclick="A('newrt')">＋ New routine</button><button class=g onclick="A('quick')">⚡ Ad-hoc</button></div>`+(S.rt.map(r=>`<div class=c><div class=r><b style=flex:1>${esc(r.name)}</b>${r.day!==""?`<span class=ch>${DAYS[r.day]}</span>`:""}</div><div class=mu>${r.items.map(i=>{const e=exOf(i.ex);return e?esc(e.name)+" "+i.sets+"×"+(e.type=="t"?ft(i.reps):i.reps)+(i.g?" ["+i.g+"]":""):""}).filter(Boolean).join(" · ")}</div><div class=r><button class=b onclick="A('rsel','${r.id}')">Start</button><button class=ed onclick="A('edrt','${r.id}')">Edit</button><button class=dl onclick="A('dlrt','${r.id}')">Delete</button></div></div>`).join("")||`<p class=mu>No routines yet.</p>`);
+function edrt(){const its=DR.items.map((it,i)=>{const e=exOf(it.ex);return e?`<div class=r style=flex-wrap:wrap><span style=flex:1;min-width:100%>${esc(e.name)}</span><input type=number class=n value="${it.sets}" onchange="DR.items[${i}].sets=+this.value"><span class=mu>×</span>${e.type=="t"?`<input type=number class=n placeholder=min value="${Math.floor(it.reps/60)||""}" onchange="DRT(${i},'m',this.value)"><span class=mu>:</span><input type=number class=n placeholder=sec value="${it.reps%60||""}" onchange="DRT(${i},'s',this.value)">`:`<input type=number class=n value="${it.reps}" onchange="DR.items[${i}].reps=+this.value"><span class=mu>reps</span>`}<select style="width:54px;flex:none;padding:8px 2px" onchange="DR.items[${i}].g=this.value">${["","A","B","C","D"].map(x=>`<option value="${x}"${it.g==x||(!it.g&&!x)?" selected":""}>${x||"–"}</option>`).join("")}</select><button class=dl onclick="A('rrm',${i})">✕</button></div>`:""}).join("");
+return`<h3>${DR.adhoc?"Ad-hoc workout":DR.id?"Edit routine":"New routine"}</h3><input placeholder="Name" value="${esc(DR.name)}" onchange="DR.name=this.value"><div class=r><select onchange="DR.day=this.value"><option value="">Any day</option>${DAYS.map((d,i)=>`<option value=${i}${DR.day!=="" &&DR.day==i?" selected":""}>${d}</option>`).join("")}</select></div><p class=mu>Sets × reps (seconds for timed). Same letter in the last box = superset/triset, done back-to-back.</p>${its}<div class=r><input id=rq placeholder="Search to add (name, muscle, equipment)" value="${esc(RQ)}" oninput="RQ=this.value;$('#rres').innerHTML=rres()"></div><div id=rres>${rres()}</div><div class=r></div>${DR.adhoc?`<label class=r><input type=checkbox style=width:auto ${DR.keep?"checked":""} onchange="DR.keep=this.checked"> Also save to my routines when I start</label>`:""}<div class=er id=er></div><div class=r><button class=b onclick="A('svrt',1)">Start now</button><button class=g onclick="A('svrt',0)">Save routine</button><button class=g onclick="A('x')">Cancel</button></div>`}
+function pickH(){const dw=String((new Date().getDay()+6)%7),rs=[...S.rt].sort((a,b)=>(b.day==dw)-(a.day==dw));return`<h3>Start workout</h3>${rs.map(r=>`<div class="c r" onclick="A('rsel','${r.id}')"><b style=flex:1>${esc(r.name)}</b>${r.day==dw?'<span class=ch>Today</span>':""}▶</div>`).join("")}<button class=g onclick="A('quick')">⚡ Ad-hoc workout</button>`}
+/* session */
+const lastW=id=>{for(let i=S.logs.length-1;i>=0;i--){const it=S.logs[i].items.find(x=>x.id==id);if(it){const s=[...it.sets].reverse().find(x=>x.w);return s?s.w:""}}return""};
+const mkItem=(e,n,r,g)=>({g:g||"",tr:r,id:e.id,name:e.name,type:e.type,pri:e.pri,sec:e.sec,tg:n+"×"+(e.type=="t"?ft(r):r),note:"",sets:Array.from({length:n},()=>({w:lastW(e.id),r,d:0}))});
+function startS(name,items){const ord=[];items.forEach(it=>{if(ord.includes(it))return;(it.g?items.filter(x=>x.g==it.g):[it]).forEach(x=>ord.push(x))});items=ord;S.sess={name,start:Date.now(),items:items.map(it=>{const e=exOf(it.ex);return e&&mkItem(e,it.sets,it.reps,it.g)}).filter(Boolean)};save();MD=null;V="sess";render()}
+const SS=(i,j,k,v)=>{S.sess.items[i].sets[j][k]=v;save()};
+function sess(){const s=S.sess;return`<div class=r><button class=g onclick="A('back')">← Back</button><b style=flex:1;text-align:center>${esc(s.name)}</b><span id=el class=mu></span><button class=g onclick="A('cx')">Cancel</button></div><div class=r><span>📍</span><select onchange="S.sess.place=this.value;save()">${S.places.map(p=>`<option${(s.place||"Gym")==p?" selected":""}>${esc(p)}</option>`).join("")}</select><button class=g onclick="A('np','s')">＋ Place</button></div>`+s.items.map((it,i)=>`<div class=c><div class=r><b style=flex:1>${esc(it.name)}</b><span class=ch>${it.tg}</span>${it.g?`<span class=ch>⛓ ${it.g}</span>`:""}<button class=g onclick="A('info','${it.id}')">Form</button><button class=dl onclick="A('sdel',${i})">🗑</button></div>${hint(it)?`<div class=mu>💡 ${hint(it)}</div>`:""}`+it.sets.map((st,j)=>`<div class="r st${st.d?" dn":""}"><span class=mu style=width:16px>${j+1}</span><input type=number inputmode=decimal placeholder="${S.cfg.unit}" value="${st.w}" onchange="SS(${i},${j},'w',this.value)">${it.type=="t"?`<input type=number inputmode=numeric class=n placeholder=min value="${Math.floor(st.r/60)||""}" onchange="SST(${i},${j},'m',this.value)"><span class=mu>:</span><input type=number inputmode=numeric class=n placeholder=sec value="${st.r%60||""}" onchange="SST(${i},${j},'s',this.value)">`:`<input type=number inputmode=numeric placeholder="reps" value="${st.r}" onchange="SS(${i},${j},'r',this.value)">`}${it.type=="t"?`<button class=g onclick="A('tm',${i},${j})">${tm&&tm.i==i&&tm.j==j?'<span id=tmr>■</span>':"⏱"}</button>`:""}<button class=g onclick="A('done',${i},${j})">${st.d?"✅":"○"}</button></div>`).join("")+`<div class=r><button class=g onclick="A('addset',${i})">＋ Set</button><input placeholder="Exercise comment" value="${esc(it.note)}" onchange="S.sess.items[${i}].note=this.value;save()"></div></div>`).join("")+(s.items.length?"":`<p class=mu>Ad-hoc workout: pick an exercise below and start logging.</p>`)+`<div class=r><input id=sq placeholder="Search by name, muscle or equipment" value="${esc(SQ)}" oninput="SQ=this.value;$('#sres').innerHTML=sres()"><button class=g onclick="A('newex')">＋ New</button></div><div id=sres>${sres()}</div><button class=b style=width:100% onclick="A('finish')">Finish workout</button>`}
+const finH=()=>`<h3>How do you feel?</h3><div class=r>${F.map((f,i)=>`<button class="fl${FEEL==i+1?" on":""}" onclick="FEEL=${i+1};A('finish')">${f[0]}<small>${f[1]}</small></button>`).join("")}</div><textarea rows=3 placeholder="Comments on the whole workout" onchange="FN=this.value">${esc(FN)}</textarea>${S.sess.adhoc?`<label class=r><input type=checkbox style=width:auto ${KR?"checked":""} onchange="KR=this.checked;A('finish')"> Save these exercises as a routine</label><input placeholder="Workout / routine name (optional)" value="${esc(RN)}" onchange="RN=this.value">`:""}<div class=er id=er></div><div class=r><button class=b onclick="A('save')">Save workout</button><button class=g onclick="A('x')">Keep going</button></div>`;
+function sumH(l){const mp=load(l.items);return`<h3>Workout saved ✅</h3><p class=mu>${esc(l.name)} · ${l.dur} min · ${F[l.feel-1][0]} ${F[l.feel-1][1]}</p>${fig(nrm(mp))}${mbars(mp)}<button class=b style=width:100%;margin-top:10px onclick="A('x')">Done</button>`}
+/* analysis, songs, settings */
+const bars=(v,lb)=>{const mx=Math.max(1,...v),w=300/v.length;return`<svg viewBox="0 0 300 100" style="width:100%">${v.map((x,i)=>{const h=70*x/mx;return`<rect x="${i*w+4}" y="${80-h}" width="${w-8}" height="${h}" rx="3" fill="var(--ac)"/><text x="${i*w+w/2}" y="94" font-size="9" text-anchor="middle" fill="var(--mu)">${lb[i]}</text><text x="${i*w+w/2}" y="${76-h}" font-size="9" text-anchor="middle" fill="var(--tx)">${x?Math.round(x):""}</text>`}).join("")}</svg>`};
+function ana(){const L=S.logs;if(!L.length)return bodyH()+`<div class=c><p class=mu>Log a workout to see your analysis.</p></div>`;
+const vol=l=>l.items.reduce((a,i)=>a+(i.type=="t"?0:i.sets.reduce((b,s)=>b+s.w*s.r,0)),0),u=S.cfg.unit,m0=TD().slice(0,7);
+const st=[["Workouts",L.length],["This month",L.filter(l=>l.date.startsWith(m0)).length],["Total volume",Math.round(L.reduce((a,l)=>a+vol(l),0))+" "+u],["Avg time",Math.round(L.reduce((a,l)=>a+l.dur,0)/L.length)+" min"],["Avg feeling",(L.reduce((a,l)=>a+l.feel,0)/L.length).toFixed(1)+"/5"]];
+const mp=load(L.filter(l=>l.date>=addD(TD(),-29)).flatMap(l=>l.items)),w0=mon(TD()),wk=[];for(let i=7;i>=0;i--){const a=addD(w0,-7*i),ls=L.filter(l=>l.date>=a&&l.date<addD(a,7));wk.push([a.slice(5),ls.length,ls.reduce((x,l)=>x+vol(l),0)])}
+const pr={};L.forEach(l=>l.items.forEach(i=>i.sets.forEach(s=>{const v=i.type=="t"?s.r:s.w*(1+s.r/30);if(!pr[i.name]||v>pr[i.name][0])pr[i.name]=[v,i.type=="t"?s.r+"s":s.w+u+" × "+s.r]})));
+const names=Object.keys(pr).sort();if(!names.includes(AX))AX=names[0];
+const pts=L.filter(l=>l.items.some(i=>i.name==AX)).slice(-10).map(l=>[l.date.slice(5),Math.max(...l.items.filter(i=>i.name==AX).flatMap(i=>i.sets.map(s=>i.type=="t"?s.r:s.w*(1+s.r/30))))]);
+return bodyH()+`<div class=c><div class=r style=flex-wrap:wrap>${st.map(x=>`<div class=c style=flex:1;min-width:90px;margin:0;text-align:center><div class=mu>${x[0]}</div><b>${x[1]}</b></div>`).join("")}</div></div>
+${anaX(L)}<div class=c><h3>Muscle balance · 30 days</h3>${Object.keys(mp).length?mbars(mp):"<p class=mu>No data</p>"}<p class=mu>Not trained: ${MK.filter(k=>!mp[k]).join(", ")||"none"}</p></div>
+<div class=c><h3>Workouts per week</h3>${bars(wk.map(x=>x[1]),wk.map(x=>x[0]))}<h3>Weekly volume (${u})</h3>${bars(wk.map(x=>x[2]),wk.map(x=>x[0]))}</div>
+<div class=c><h3>Progress</h3><select onchange="AX=this.value;render()">${names.map(n=>`<option${n==AX?" selected":""}>${esc(n)}</option>`).join("")}</select>${bars(pts.map(p=>p[1]),pts.map(p=>p[0]))}<p class=mu>Best set per session (estimated 1RM, or seconds for timed)</p></div>
+<div class=c><h3>Personal records</h3>${Object.entries(pr).sort((a,b)=>b[1][0]-a[1][0]).slice(0,10).map(([n,v])=>`<div class=r><span style=flex:1>${esc(n)}</span><b>${v[1]}</b></div>`).join("")}</div>`}
+const sgv=()=>`<div class=c><h3>Workout songs</h3><input id=sn placeholder="Song or playlist name"><div class=r><input id=su placeholder="https:// link (Spotify, YouTube…)"><button class=b onclick="A('sgadd')">Add</button></div></div>`+S.songs.map(s=>`<div class="c r"><span style=flex:1>🎵 ${/^https:\/\//.test(s.u)?`<a href="${esc(s.u)}" target=_blank rel=noopener style=color:var(--ac)>${esc(s.t)}</a>`:esc(s.t)}</span><button class=g onclick="A('sgdel','${s.id}')">✕</button></div>`).join("");
+const stv=()=>`<div class=c><h3>Settings</h3><div class=r><span style=flex:1>Weight unit</span><select style=width:90px onchange="S.cfg.unit=this.value;save()"><option${S.cfg.unit=="kg"?" selected":""}>kg</option><option${S.cfg.unit=="lb"?" selected":""}>lb</option></select></div><div class=r><span style=flex:1>Weekly target sets per muscle</span><input type=number class=n value="${S.cfg.wk}" onchange="S.cfg.wk=Math.max(1,+this.value||10);save()"></div><div class=r><span style=flex:1>Theme</span><select style=width:110px onchange="S.cfg.th=this.value;save();render()"><option value=auto>Auto</option><option value=light${S.cfg.th=="light"?" selected":""}>Light</option><option value=dark${S.cfg.th=="dark"?" selected":""}>Dark</option></select></div><div class=r style=flex-wrap:wrap><span style=flex:1>Accent color</span>${Object.entries(AC).map(([k,c])=>`<button title=${k} onclick="S.cfg.ac='${k}';save();render()" style="width:30px;height:30px;border-radius:50%;padding:0;background:${c};border:3px solid ${S.cfg.ac==k?"var(--tx)":"transparent"}"></button>`).join("")}</div><div class=r><span style=flex:1>Week starts on</span><select style=width:110px onchange="S.cfg.ws=+this.value;save();render()"><option value=0>Monday</option><option value=1${S.cfg.ws?" selected":""}>Sunday</option></select></div><div class=r><span style=flex:1>Default sets × reps</span><input type=number class=n value="${S.cfg.ds}" onchange="S.cfg.ds=Math.max(1,+this.value||3);save()"><span class=mu>×</span><input type=number class=n value="${S.cfg.dr}" onchange="S.cfg.dr=Math.max(1,+this.value||10);save()"></div></div><div class=c><h3>Data</h3><div class=r style=flex-wrap:wrap><button class=b onclick="A('exp')">Export CSV</button><button class=g onclick="A('bk')">Backup JSON</button><button class=g onclick="A('impo')">Restore</button><button class=dl onclick="A('reset')">${RS?"Tap again to erase everything":"Reset all data"}</button></div><p class=mu>${S.logs.length} workouts · ${S.ex.length} exercises · stored on this device</p>${(()=>{const u=3+JSON.stringify(S).length,l=Math.max(0,100-u/5e4);return`<div class=mb><span>Storage</span><u><i style="width:${100-l}%"></i></u><b>${l.toFixed(1)}% left</b></div><p class=mu>${(u/1e6).toFixed(2)} MB used of about 5 MB browser limit (estimate)</p>`})()}</div>`;
+/* csv */
+function csv(){const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',rows=[["date","time","routine","place","exercise","set","weight_"+S.cfg.unit,"reps_or_seconds","type","exercise_comment","workout_comment","feeling","duration_min"]];
+S.logs.forEach(l=>l.items.forEach(i=>i.sets.forEach((s,j)=>rows.push([l.date,l.time||"",l.name,l.place||"Gym",i.name,j+1,s.w,s.r,i.type=="t"?"time":"reps",i.note,l.note,F[l.feel-1][1],l.dur]))));return rows.map(r=>r.map(q).join(",")).join("\n")}
+async function exp(){const c=csv();try{const d=window.claude&&await claude.use("downloads");if(d){await d.save({filename:"workout-log.csv",data:c});return}}catch(e){}MD=`<h3>CSV export</h3><p class=mu>Tap the text, copy it and paste into a .csv file.</p><textarea rows=10 readonly onclick="this.select()">${esc(c)}</textarea>`;render()}
+function hint(it){let p;for(let i=S.logs.length-1;i>=0&&!p;i--)p=S.logs[i].items.find(x=>x.id==it.id);if(!p)return"";const u=S.cfg.unit,tr=it.tr||+it.sets[0].r,ls=p.sets.map(s=>(s.w?s.w+u+"×":"")+s.r).join(", ");
+if(it.type=="t")return`Last ${ls} sec · try ${Math.max(...p.sets.map(s=>s.r))+5}s`;
+const w=Math.max(...p.sets.map(s=>s.w));if(!w)return`Last ${ls} reps · aim for ${Math.max(...p.sets.map(s=>s.r))+1}`;
+return p.sets.every(s=>s.r>=tr)?`Last ${ls} · try ${+(w+(u=="kg"?2.5:5)).toFixed(1)}${u}`:`Last ${ls} · keep ${w}${u}, hit ${tr} reps on every set`}
+let BM="weight";const BF=[["weight","Weight"],["waist","Waist"],["chest","Chest"],["arm","Arm"],["thigh","Thigh"]];
+function bodyH(){const un=BM=="weight"?S.cfg.unit:"cm",pts=S.body.filter(b=>b[BM]).slice(-12);let ch="";
+if(pts.length>1){const v=pts.map(p=>+p[BM]),lo=Math.min(...v),sp=Math.max(...v)-lo||1,w=280/(v.length-1),X=i=>10+i*w,Y=y=>70-55*(y-lo)/sp,dl=v[v.length-1]-v[0];
+ch=`<svg viewBox="0 0 300 100" style="width:100%"><polyline points="${v.map((y,i)=>X(i)+","+Y(y)).join(" ")}" fill="none" stroke="var(--ac)" stroke-width="2"/>${v.map((y,i)=>`<circle cx="${X(i)}" cy="${Y(y)}" r="3" fill="var(--ac)"/>`).join("")}<text x="4" y="94" font-size="9" fill="var(--mu)">${pts[0].date.slice(5)}</text><text x="296" y="94" font-size="9" text-anchor="end" fill="var(--mu)">${pts[pts.length-1].date.slice(5)}</text></svg><p class=mu>${v[0]} → ${v[v.length-1]} ${un} (${dl>0?"+":""}${+dl.toFixed(1)})</p>`}
+return`<div class=c><h3>Body log</h3><div class=r style=flex-wrap:wrap>${[["bw","Weight "+S.cfg.unit],["bwa","Waist cm"],["bch","Chest cm"],["bar","Arm cm"],["bth","Thigh cm"]].map(([i,p])=>`<input id=${i} type=number inputmode=decimal placeholder="${p}" style=flex:1;min-width:92px>`).join("")}</div><div class=er id=be></div><div class=r><button class=b onclick="A('badd')">Save today</button><select onchange="BM=this.value;render()">${BF.map(([k,l])=>`<option value=${k}${k==BM?" selected":""}>${l} trend</option>`).join("")}</select></div>${ch}${S.body.slice(-4).reverse().map(b=>`<div class=r><span class=mu style=flex:1>${b.date.slice(5)} · ${BF.filter(([k])=>b[k]).map(([k,l])=>l+" "+b[k]).join(" · ")}</span><button class=dl onclick="A('bdel','${b.id}')">✕</button></div>`).join("")}</div>`}
+async function bk(){const c=JSON.stringify(S);try{const d=window.claude&&await claude.use("downloads");if(d){await d.save({filename:"workout-backup.json",data:c});return}}catch(e){}MD=`<h3>Backup</h3><p class=mu>Tap the text, copy it and keep it somewhere safe.</p><textarea rows=10 readonly onclick="this.select()">${esc(c)}</textarea>`;render()}
+const impH=()=>`<h3>Restore backup</h3><p class=mu>This replaces all current data.</p><input type=file accept=".json,application/json" onchange="rdf(this)"><textarea id=ij rows=6 placeholder="…or paste backup JSON here"></textarea><div class=er id=er></div><div class=r><button class=b onclick="A('imp')">Restore</button><button class=g onclick="A('x')">Cancel</button></div>`;
+const rdf=i=>{const f=i.files[0];if(f){const r=new FileReader();r.onload=()=>{$("#ij").value=r.result};r.readAsText(f)}};
+let KR=0,RN="",EL,DEL=0;
+const exo=()=>[...S.ex].sort((a,b)=>a.name.localeCompare(b.name)).map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join("");
+const hsv=()=>{const L=[...S.logs].reverse();return`<div class=c><h3>Completed workouts</h3><p class=mu>${L.length} total · Edit changes sets, date, feeling and comments</p></div>`+(L.map(l=>`<div class=c><div class=r><b style=flex:1>${esc(l.name)}</b><span class=mu>${pd(l.date).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span></div><div class=mu>${l.dur} min · ${F[l.feel-1][0]} ${F[l.feel-1][1]} · ${l.items.length} exercises</div><div>${Object.keys(load(l.items)).map(k=>`<span class=ch>${k}</span>`).join("")}</div>${l.items.map(i=>`<div class=mu>${esc(i.name)}: ${i.sets.map(s=>(i.type=="t"?"":(s.w?s.w+"×":""))+s.r+(i.type=="t"?"s":"")).join(", ")}</div>`).join("")}${l.note?`<p>💬 ${esc(l.note)}</p>`:""}<div class=r><button class=g onclick="A('hse','${l.id}')">Edit</button><button class=g onclick="A('hsd','${l.id}')">${DEL==l.id?"Tap again to delete":"Delete"}</button></div></div>`).join("")||`<p class=mu>No workouts yet.</p>`)};
+function edl(){return`<h3>${EL.nw?"Log past workout":"Edit workout"}</h3><input value="${esc(EL.name)}" onchange="EL.name=this.value">${EL.nw&&S.rt.length?`<div class=r><select id=lrt>${S.rt.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join("")}</select><button class=g onclick="A('lrt')">Load routine</button></div>`:""}<div class=r><input type=date max="${TD()}" value="${EL.date}" onchange="EL.date=this.value||EL.date"><input type=time value="${EL.time||""}" onchange="EL.time=this.value"><input type=number class=n value="${EL.dur}" onchange="EL.dur=Math.max(1,+this.value||1)"><span class=mu>min</span></div><div class=r><span>📍</span><select onchange="EL.place=this.value">${S.places.map(p=>`<option${(EL.place||"Gym")==p?" selected":""}>${esc(p)}</option>`).join("")}</select><button class=g onclick="A('np','e')">＋ Place</button></div><div class=r>${F.map((f,i)=>`<button class="fl${EL.feel==i+1?" on":""}" onclick="A('elf',${i+1})">${f[0]}<small>${f[1]}</small></button>`).join("")}</div><textarea rows=2 placeholder="Workout comment" onchange="EL.note=this.value">${esc(EL.note)}</textarea>`+EL.items.map((it,i)=>`<div class=c><div class=r><b style=flex:1>${esc(it.name)}</b><button class=dl onclick="A('eli',${i})">Remove</button></div>`+it.sets.map((s,j)=>`<div class=r><span class=mu style=width:16px>${j+1}</span><input type=number inputmode=decimal placeholder="${S.cfg.unit}" value="${s.w}" onchange="EL.items[${i}].sets[${j}].w=+this.value||0">${it.type=="t"?`<input type=number class=n placeholder=min value="${Math.floor(s.r/60)||""}" onchange="ELT(${i},${j},'m',this.value)"><span class=mu>:</span><input type=number class=n placeholder=sec value="${s.r%60||""}" onchange="ELT(${i},${j},'s',this.value)">`:`<input type=number placeholder=reps value="${s.r}" onchange="EL.items[${i}].sets[${j}].r=+this.value||0">`}<button class=dl onclick="A('els',${i},${j})">✕</button></div>`).join("")+`<div class=r><button class=g onclick="A('ela',${i})">＋ Set</button><input placeholder="Exercise comment" value="${esc(it.note||"")}" onchange="EL.items[${i}].note=this.value"></div></div>`).join("")+`<div class=r><input id=elq placeholder="Search to add (name, muscle, equipment)" value="${esc(EQ)}" oninput="EQ=this.value;$('#eres').innerHTML=eres()"></div><div id=eres>${eres()}</div><div class=r></div><div class=er id=er></div><div class=r><button class=b onclick="A('elsv')">${EL.nw?"Save workout":"Save changes"}</button><button class=g onclick="A('x')">Cancel</button></div>`}
+let UNDO=null,UT,NPT="s",EXP={},DS=0;
+const logCard=(l,sd,cmp)=>{const cp=cmp&&!EXP[l.id],mp=load(l.items),vol=l.items.reduce((a,i)=>a+(i.type=="t"?0:i.sets.reduce((b,s)=>b+s.w*s.r,0)),0),ns=l.items.reduce((a,i)=>a+i.sets.length,0);
+return`<div class=c><div class=r><b style=flex:1>${esc(l.name)}</b>${sd?`<span class=mu>${pd(l.date).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>`:""}</div><div class=mu>📍 ${esc(l.place||"Gym")} · ${l.time?l.time+" · ":""}${l.dur} min · ${F[l.feel-1][0]} ${F[l.feel-1][1]}</div><div class=mu>${l.items.length} exercises · ${ns} sets${vol?` · ${Math.round(vol)} ${S.cfg.unit} volume`:""}</div><div>${Object.entries(mp).sort((a,b)=>b[1]-a[1]).map(([k])=>`<span class=ch>${k}</span>`).join("")}</div>${cp?"":`<div style=margin:6px 0>${mbars(mp)}</div>`}${cp?"":l.items.map(i=>`<div style=margin-top:6px><b>${esc(i.name)}</b> ${i.pri.map(k=>`<span class=ch>${k}</span>`).join("")}<div class=mu>${i.sets.map(s=>(i.type=="t"?"":(s.w?s.w+"×":""))+(i.type=="t"?ft(s.r):s.r)).join(" · ")}</div>${i.note?`<div class=mu>💬 ${esc(i.note)}</div>`:""}</div>`).join("")}${l.note?`<p>💬 ${esc(l.note)}</p>`:""}<div class=r>${cmp?`<button class=g onclick="A('xp','${l.id}')">${cp?"Show more":"Show less"}</button>`:""}<button class=ed onclick="A('hse','${l.id}')">Edit</button>${DEL==l.id?`<button class=dl onclick="A('hsd','${l.id}')">Confirm delete</button><button class=g onclick="A('hsc')">Cancel</button>`:`<button class=dl onclick="A('hsd','${l.id}')">Delete</button>`}</div></div>`};
+const fd=s=>pd(s).toLocaleDateString(undefined,{day:"numeric",month:"short"});
+let HR={m:"7",f:"",t:"",msg:""};
+const hrr=()=>{const td=TD();if(HR.m=="c")return[HR.f||addD(td,-6),HR.t||td];return[addD(td,-(+HR.m-1)),td]};
+const hsv2=()=>{const[a,b]=hrr(),L=S.logs.filter(l=>l.date>=a&&l.date<=b).reverse();return`<div class=c><div class=r><h3 style=flex:1>Completed workouts</h3><button class=b onclick="A('pastlog')">＋ Past workout</button></div><div class=r style=flex-wrap:wrap>${[["3","Last 3 days"],["7","Last 7 days"],["30","Last month"],["c","Custom"]].map(([k,t])=>`<button class="${HR.m==k?"b":"g"}" onclick="A('hr','${k}')">${t}</button>`).join("")}</div>${HR.m=="c"?`<div class=r><input type=date max="${TD()}" value="${a}" onchange="A('hrc','f',this.value)"><span class=mu>to</span><input type=date max="${TD()}" value="${b}" onchange="A('hrc','t',this.value)"></div>`:""}<p class=mu>${HR.msg}${L.length} workouts · ${fd(a)} to ${fd(b)} · max range 1 month</p></div>`+(L.map(l=>logCard(l,1,1)).join("")||`<p class=mu>No workouts in this range.</p>`)};
+const ft=r=>r>=60?Math.floor(r/60)+"m"+(r%60?" "+r%60+"s":""):r+"s";
+const SST=(i,j,k,v)=>{const s=S.sess.items[i].sets[j],r=+s.r||0;s.r=k=="m"?(+v||0)*60+r%60:Math.floor(r/60)*60+(+v||0);save();render()};
+const ELT=(i,j,k,v)=>{const s=EL.items[i].sets[j],r=+s.r||0;s.r=k=="m"?(+v||0)*60+r%60:Math.floor(r/60)*60+(+v||0);MD=edl();render()};
+const DRT=(i,k,v)=>{const it=DR.items[i],r=+it.reps||0;it.reps=k=="m"?(+v||0)*60+r%60:Math.floor(r/60)*60+(+v||0);MD=edrt();render()};
+let HM=26;
+function anaX(L){const td=TD(),U=S.cfg.unit,lv=l=>l.items.reduce((a,i)=>a+(i.type=="t"?0:i.sets.reduce((b,s)=>b+s.w*s.r,0)),0),by={};
+L.forEach(l=>{const o=by[l.date]=by[l.date]||{d:0,v:0};o.d+=l.dur;o.v+=lv(l)});
+const vs=Object.values(by),mD=Math.max(1,...vs.map(o=>o.d)),mV=Math.max(0,...vs.map(o=>o.v)),w0=mon(td);let cells="",ml="";
+for(let w=0;w<HM;w++){const st=addD(w0,-7*(HM-1-w));for(let r=0;r<7;r++){const d=addD(st,r);if(d>td)continue;const o=by[d],s=o?(mV?(o.d/mD+o.v/mV)/2:o.d/mD):0,q=o?Math.min(4,Math.max(1,Math.ceil(s*4))):0;
+cells+=`<rect x="${20+w*13}" y="${14+r*13}" width="11" height="11" rx="2" fill="${q?`color-mix(in srgb,var(--ac) ${[0,25,50,75,100][q]}%,transparent)`:"var(--bd)"}"><title>${d}${o?` · ${Math.round(o.d)} min${o.v?` · ${Math.round(o.v)} ${U}`:""}`:""}</title></rect>`;
+if(r==0&&+d.slice(8)<=7)ml+=`<text x="${20+w*13}" y="9" font-size="8" fill="var(--mu)">${pd(d).toLocaleDateString(undefined,{month:"short"})}</text>`}}
+const dn=S.cfg.ws?["S","M","T","W","T","F","S"]:["M","T","W","T","F","S","S"],dl=[1,3,5].map(r=>`<text x="0" y="${23+r*13}" font-size="8" fill="var(--mu)">${dn[r]}</text>`).join("");
+const ss=L.slice(-12),du=ss.map(l=>l.dur),dv=ss.map(l=>lv(l)/l.dur),n=ss.length,w=300/n,xd=Math.max(1,...du),xv=Math.max(1,...dv),av=dv.reduce((a,b)=>a+b,0)/n;
+const dch=`<svg viewBox="0 0 300 104" style="width:100%">${du.map((x,i)=>`<rect x="${i*w+5}" y="${80-70*x/xd}" width="${w-10}" height="${70*x/xd}" rx="3" fill="color-mix(in srgb,var(--ac) 35%,transparent)"/><text x="${i*w+w/2}" y="94" font-size="8" text-anchor="middle" fill="var(--mu)">${n>8&&i%2?"":ss[i].date.slice(5)}</text>`).join("")}<polyline points="${dv.map((x,i)=>`${i*w+w/2},${80-70*x/xv}`).join(" ")}" fill="none" stroke="var(--tx)" stroke-width="1.5"/>${dv.map((x,i)=>`<circle cx="${i*w+w/2}" cy="${80-70*x/xv}" r="2.5" fill="var(--tx)"/>`).join("")}</svg>`;
+const CAT={Chest:0,Shoulders:0,Triceps:0,Back:1,Biceps:1,Traps:1,Forearms:1,Quads:2,Hamstrings:2,Glutes:2,Calves:2},c3=[0,0,0];
+L.filter(l=>l.date>=addD(td,-29)).forEach(l=>l.items.forEach(i=>i.pri.forEach(m=>{if(m in CAT)c3[CAT[m]]+=i.sets.length/i.pri.length})));
+const tot=c3[0]+c3[1]+c3[2],pp=c3.map(x=>tot?Math.round(x/tot*100):0),r=c3[0]/(c3[1]||.01),nm=["Push","Pull","Legs"],cl=["var(--ac)","color-mix(in srgb,var(--ac) 50%,transparent)","var(--mu)"];
+const ins=!tot?"No push, pull or leg sets in the last 30 days":c3[0]+c3[1]>0&&r>1.5?"Push is well above pull: add rows or pulldowns":c3[0]+c3[1]>0&&r<.67?"Pull is well above push: add pressing":pp[2]<25?"Legs are under 25% of your sets":"Balance looks even";
+return`<div class=c><h3>Consistency heatmap</h3><div class=r>${[[13,"3 months"],[26,"6 months"]].map(([k,t])=>`<button class="${HM==k?"b":"g"}" onclick="A('hm',${k})">${t}</button>`).join("")}</div><svg viewBox="0 0 ${20+HM*13} 108" style="width:100%">${ml}${dl}${cells}</svg><p class=mu>Darker = longer and heavier sessions (duration and volume combined). Tap a square for details.</p></div>
+<div class=c><h3>Duration &amp; density</h3>${dch}<p class=mu>Bars: minutes per session · Line: volume per minute (avg ${av.toFixed(1)} ${U}/min, best ${xv.toFixed(1)}) · last ${n} sessions</p></div>
+<div class=c><h3>Push / Pull / Legs · 30 days</h3><div style="display:flex;height:24px;border-radius:12px;overflow:hidden;background:var(--bd)">${pp.map((p,i)=>`<div style="width:${p}%;background:${cl[i]}"></div>`).join("")}</div><div class=r style=justify-content:space-between>${nm.map((x,i)=>`<span class=mu><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${cl[i]}"></span> ${x} ${pp[i]}% · ${+c3[i].toFixed(1)} sets</span>`).join("")}</div><p class=mu>${ins}${tot&&c3[1]?` · push:pull ${(c3[0]/c3[1]).toFixed(1)}:1`:""}. Sets are split across a movement’s primary muscles; core is excluded.</p></div>`}
+let SQ="",RQ="";
+const sr=(q,a)=>{if(!q.trim())return`<p class=mu>Type to search ${S.ex.length} exercises by name, muscle or equipment, e.g. “triceps cable”.</p>`;const r=S.ex.filter(e=>exm(e,q)).slice(0,10);return r.map(e=>`<div class="c r" style=margin:4px 0 onclick="A('${a}','${e.id}')"><div style=flex:1><b>${esc(e.name)}</b><div class=mu>${esc(e.pri.join(", ")||"No target muscle")} · ${eqOf(e)}</div></div>＋</div>`).join("")||`<p class=mu>No matches. Use ＋ New to create it.</p>`};
+const sres=()=>sr(SQ,"sadd"),rres=()=>sr(RQ,"radd");
+let EQ="";
+const eres=()=>sr(EQ,"elx");
+const lcmp=(a,b)=>{const x=a.date+(a.time||""),y=b.date+(b.time||"");return x<y?-1:x>y?1:0};
+/* actions */
+function A(a,x,y){switch(a){
+case"tab":tab=x;V=null;DEL=0;break;case"x":MD=null;DS=0;break;case"sel":sel=x;DEL=0;break;
+case"mv":cm=[cm[0]+Math.floor((cm[1]+x)/12),(cm[1]+x+12)%12];break;
+case"rest":S.rest=S.rest.includes(x)?S.rest.filter(d=>d!=x):[...S.rest,x];save();break;
+case"pick":if(S.sess){V="sess"}else MD=pickH();break;
+case"rsel":{const r=S.rt.find(r=>r.id==x);startS(r.name,r.items);return}
+case"quick":if(S.sess){V="sess";MD=null;break}startS("Workout "+TD(),[]);S.sess.adhoc=1;save();return;
+case"newrt":DR={name:"",day:"",items:[]};MD=edrt();break;
+case"edrt":DR=JSON.parse(JSON.stringify(S.rt.find(r=>r.id==x)));MD=edrt();break;
+case"radd":{RQ="";const e=exOf(x);DR.items.push({ex:e.id,sets:S.cfg.ds,reps:e.type=="t"?30:S.cfg.dr});MD=edrt();break}
+case"rrm":DR.items.splice(x,1);MD=edrt();break;
+case"svrt":{if(!DR.items.length){$("#er").textContent="Add at least one exercise";return}
+DR.name=(DR.name||"").trim()||"Workout "+TD();
+if(x==0||!DR.adhoc||DR.keep){const{adhoc,keep,...r}=DR;r.id=r.id||uid();const i=S.rt.findIndex(q=>q.id==r.id);i<0?S.rt.push(r):S.rt[i]=r;save()}
+if(x){startS(DR.name,DR.items);return}MD=null;break}
+case"dlrt":S.rt=S.rt.filter(r=>r.id!=x);save();break;
+case"info":MD=info(x);break;
+case"edex":{DS=0;const e=exOf(x)||{};DE={id:e.id,eq:e.eq||"",name:e.name||"",type:e.type||"r",pri:[...(e.pri||[])],sec:[...(e.sec||[])],cues:(e.cues||[]).join("\n")};MD=edex();break}
+case"ctog":if(DE.pri.includes(x)){DE.pri=DE.pri.filter(k=>k!=x);DE.sec.push(x)}else if(DE.sec.includes(x))DE.sec=DE.sec.filter(k=>k!=x);else DE.pri.push(x);MD=edex();break;
+case"svex":{if(!DE.name.trim()){$("#er").textContent="A name is required";return}
+const e={id:DE.id||uid(),name:DE.name.trim(),type:DE.type,eq:DE.eq||undefined,pri:DE.pri,sec:DE.sec,cues:DE.cues.split("\n").map(s=>s.trim()).filter(Boolean)},i=S.ex.findIndex(q=>q.id==e.id);i<0?S.ex.push(e):S.ex[i]=e;save();if(DS&&S.sess){S.sess.items.push(mkItem(e,S.cfg.ds,e.type=="t"?30:S.cfg.dr));DS=0}MD=null;break}
+case"dlex":S.ex=S.ex.filter(e=>e.id!=x);save();MD=null;break;
+case"back":V=null;tab="home";break;
+case"tm":if(tm&&tm.i==x&&tm.j==y){S.sess.items[x].sets[y].r=Math.max(1,Math.round((Date.now()-tm.t0)/1000));tm=null;save()}else tm={i:x,j:y,t0:Date.now()};break;
+case"done":S.sess.items[x].sets[y].d^=1;save();break;
+case"addset":{const s=S.sess.items[x].sets;s.push({...s[s.length-1],d:0});save();break}
+case"sadd":{SQ="";const e=exOf(x);S.sess.items.push(mkItem(e,S.cfg.ds,e.type=="t"?30:S.cfg.dr));save();break}
+case"finish":MD=finH();break;
+case"save":{const s=S.sess,its=s.items.map(it=>({...it,sets:it.sets.filter(z=>z.d).map(z=>({w:+z.w||0,r:+z.r||0}))})).filter(it=>it.sets.length);
+if(!its.length){$("#er").textContent="Tick at least one completed set first";return}
+const l={id:uid(),date:TD(),time:(d=>pad(d.getHours())+":"+pad(d.getMinutes()))(new Date(s.start)),place:s.place||"Gym",name:s.adhoc&&RN.trim()?RN.trim():s.name,dur:Math.max(1,Math.round((Date.now()-s.start)/60000)),feel:FEEL,note:FN,items:its};
+S.logs.push(l);if(s.adhoc&&KR)S.rt.push({id:uid(),name:l.name,day:"",items:its.map(it=>({ex:it.id,sets:it.sets.length,reps:it.sets[0].r,g:it.g||""}))});KR=0;RN="";S.rest=S.rest.filter(d=>d!=l.date);S.sess=null;V=null;tab="home";FN="";FEEL=3;save();MD=sumH(l);break}
+case"sgadd":{const t=$("#sn").value.trim();if(t){S.songs.push({id:uid(),t,u:$("#su").value.trim()});save()}break}
+case"sgdel":S.songs=S.songs.filter(s=>s.id!=x);save();break;
+case"exp":exp();return;
+case"hse":EL=JSON.parse(JSON.stringify(S.logs.find(l=>l.id==x)));MD=edl();break;
+case"elf":EL.feel=x;MD=edl();break;
+case"eli":EL.items.splice(x,1);MD=edl();break;
+case"els":EL.items[x].sets.splice(y,1);MD=edl();break;
+case"ela":{const s=EL.items[x].sets;s.push({...(s[s.length-1]||{w:0,r:10})});MD=edl();break}
+case"elx":{EQ="";const e=exOf(x);EL.items.push({id:e.id,name:e.name,type:e.type,pri:e.pri,sec:e.sec,note:"",sets:[{w:0,r:e.type=="t"?30:10}]});MD=edl();break}
+case"elsv":{EL.items=EL.items.filter(it=>it.sets.length);if(!EL.items.length){$("#er").textContent="Keep at least one exercise with a set";return}const i=S.logs.findIndex(l=>l.id==EL.id);if(i<0)S.logs.push(EL);else S.logs[i]=EL;delete EL.nw;S.logs.sort(lcmp);S.rest=S.rest.filter(d=>d!=EL.date);save();MD=null;break}
+case"hsd":if(DEL==x){const i=S.logs.findIndex(l=>l.id==x);UNDO={l:S.logs[i]};S.logs.splice(i,1);DEL=0;save();clearTimeout(UT);UT=setTimeout(()=>{UNDO=null;const t=$("#toast");if(t)t.remove()},8000)}else DEL=x;break;
+case"xp":EXP[x]=!EXP[x];break;
+case"hm":HM=x;break;
+case"pastlog":{EL={id:uid(),nw:1,date:x||addD(TD(),-1),time:"18:00",dur:45,feel:3,note:"",name:"Workout",place:"Gym",items:[]};MD=edl();break}
+case"lrt":{const r=S.rt.find(q=>q.id==$("#lrt").value);if(r){EL.name=r.name;EL.items=r.items.map(it=>{const e=exOf(it.ex);return e&&{id:e.id,name:e.name,type:e.type,pri:e.pri,sec:e.sec,note:"",sets:Array.from({length:it.sets},()=>({w:+lastW(e.id)||0,r:it.reps}))}}).filter(Boolean)}MD=edl();break}
+case"hr":{const r=hrr();if(x=="c"){HR.f=r[0];HR.t=r[1]}HR.m=x;HR.msg="";break}
+case"hrc":{if(!y)break;HR[x]=y;HR.msg="";if(HR.f>HR.t){if(x=="f")HR.t=HR.f;else HR.f=HR.t}const d=(pd(HR.t)-pd(HR.f))/864e5;if(d>30){if(x=="f"){HR.t=addD(HR.f,30);if(HR.t>TD())HR.t=TD()}else HR.f=addD(HR.t,-30);HR.msg="Range limited to 1 month. "}break}
+case"sdel":{const it=S.sess.items[x];tm=null;if(it.sets.some(s=>s.d)){MD=`<h3>Remove ${esc(it.name)}?</h3><p class=mu>Sets you ticked for it will be discarded.</p><div class=r><button class=dl onclick="A('sdelok',${x})">Remove</button><button class=g onclick="A('x')">Keep</button></div>`}else{S.sess.items.splice(x,1);save()}break}
+case"sdelok":S.sess.items.splice(x,1);save();MD=null;break;
+case"newex":DE={id:undefined,name:"",type:"r",pri:[],sec:[],cues:""};DS=1;MD=edex();break;
+case"hsc":DEL=0;break;
+case"undo":if(UNDO){S.logs.push(UNDO.l);S.logs.sort(lcmp);UNDO=null;save()}break;
+case"cx":MD=`<h3>Cancel this workout?</h3><p class=mu>Everything logged in this session is discarded and nothing is saved to History.</p><div class=r><button class=dl onclick="A('disc')">Discard workout</button><button class=g onclick="A('x')">Keep going</button></div>`;break;
+case"disc":S.sess=null;tm=null;V=null;MD=null;save();break;
+case"np":NPT=x;MD=`<h3>Add a place</h3><input id=npn placeholder="e.g. Office gym, Beach"><div class=er id=er></div><div class=r><button class=b onclick="A('addp')">Add</button><button class=g onclick="A('npc')">Cancel</button></div>`;break;
+case"npc":MD=NPT=="e"?edl():null;break;
+case"addp":{const v=$("#npn").value.trim();if(!v){$("#er").textContent="Enter a name";return}let pv=S.places.find(p=>p.toLowerCase()==v.toLowerCase());if(!pv){pv=v;S.places.push(v)}if(NPT=="e"){EL.place=pv;MD=edl()}else{S.sess.place=pv;MD=null}save();break}
+case"bk":bk();return;case"impo":MD=impH();break;
+case"imp":{try{const d=JSON.parse($("#ij").value);if(!Array.isArray(d.ex)||!Array.isArray(d.logs))throw 0;S=d;norm();save();MD=null;tab="home";V=null}catch(e){$("#er").textContent="That doesn’t look like a valid backup";return}break}
+case"badd":{const g=id=>$(id).value,e={id:uid(),date:TD(),weight:g("#bw"),waist:g("#bwa"),chest:g("#bch"),arm:g("#bar"),thigh:g("#bth")};if(!BF.some(([k])=>e[k])){$("#be").textContent="Enter at least one value";return}S.body=S.body.filter(b=>b.date!=e.date);S.body.push(e);S.body.sort((a,b)=>a.date<b.date?-1:1);save();break}
+case"bdel":S.body=S.body.filter(b=>b.id!=x);save();break;
+case"reset":if(RS){localStorage.removeItem("wl1");location.reload();return}RS=1;break;
+}render()}
+const TABS=[["home","🏠","Home"],["wk","🏋️","Workouts"],["rt","📋","Routines"],["an","📊","Analysis"],["hs","✅","History"],["st","⚙️","Settings"]];
+function render(){applyTh();const f={home,wk:wkv,rt:rtv,an:ana,hs:hsv2,st:stv};
+$("#app").innerHTML=V=="sess"&&S.sess?sess():f[tab]();
+$("#nav").style.display=V=="sess"?"none":"flex";
+$("#nav").innerHTML=TABS.map(t=>`<button class="${tab==t[0]?"on":""}" onclick="A('tab','${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join("");
+$("#mod").innerHTML=(MD?`<div class=ov onclick="if(event.target==this)A('x')"><div class=md>${MD}</div></div>`:"")+(UNDO?`<div class=toast id=toast>Workout deleted <button onclick="A('undo')">Undo</button></div>`:"")}
+setInterval(()=>{const e=$("#el");if(e&&S.sess){const m=Math.floor((Date.now()-S.sess.start)/1000);e.textContent=Math.floor(m/60)+":"+pad(m%60)}const t=$("#tmr");if(t&&tm)t.textContent="■ "+Math.round((Date.now()-tm.t0)/1000)+"s"},500);
+render();
+</script></body></html>
