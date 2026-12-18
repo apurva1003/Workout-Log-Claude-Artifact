@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Workout Log</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Workout Log</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#f97316"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Workout Log">
 <style>
 :root{--bg:#f6f5f2;--cd:#fff;--tx:#1d1d1b;--mu:#77756f;--ln:#e4e2dc;--ac:#e85d04;--m0:#dcdad3;--bd:#eceae4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151514;--cd:#211f1e;--tx:#f0eee9;--mu:#9a978f;--ln:#34322f;--m0:#3a3835;--bd:#2c2a28}}
@@ -669,5 +669,6 @@ $("#nav").innerHTML=TABS.map(t=>`<button class="${tab==t[0]?"on":""}" onclick="A
 $("#mod").innerHTML=(MD?`<div class=ov onclick="if(event.target==this)A('x')"><div class=md>${MD}</div></div>`:"")+(UNDO?`<div class=toast id=toast>Workout deleted <button onclick="A('undo')">Undo</button></div>`:"")}
 setInterval(()=>{const e=$("#el");if(e&&S.sess){const m=Math.floor((Date.now()-S.sess.start)/1000);e.textContent=Math.floor(m/60)+":"+pad(m%60)}const t=$("#tmr");if(t&&tm)t.textContent="■ "+Math.round((Date.now()-tm.t0)/1000)+"s"},500);
 render();
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 cloudStart();addEventListener("visibilitychange",()=>{if(document.hidden&&CL.ready)cloudPush()});addEventListener("online",cloudUI);addEventListener("offline",cloudUI);
 </script></body></html>

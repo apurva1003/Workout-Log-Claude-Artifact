@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#f97316"/>
+<path d="M170 232 C150 150 170 112 214 112 L298 112 C342 112 362 150 342 232" fill="none" stroke="#1c1917" stroke-width="42" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M256 196 C170 196 128 262 128 328 C128 384 168 410 256 410 C344 410 384 384 384 328 C384 262 342 196 256 196 Z" fill="#1c1917"/>
+<ellipse cx="190" cy="270" rx="28" ry="16" fill="#fff" opacity=".13" transform="rotate(-40 190 270)"/>
+<text x="256" y="372" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="128" fill="#fff">K</text>
+</svg>
