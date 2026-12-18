@@ -299,7 +299,14 @@ const eqOf=e=>e.eq||(EQN.find(([n,r])=>r.test(e.name))||["Other"])[0];
 const exm=(e,q)=>{const h=(e.name+" "+e.pri.join(" ")+" "+e.sec.join(" ")+" "+eqOf(e)).toLowerCase();return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>h.includes(w))};
 const PL={Push:["Bench Press","Overhead Press","Incline Dumbbell Press","Lateral Raise","Triceps Pushdown"],Pull:["Pull-Up","Barbell Row","Lat Pulldown","Face Pull","Barbell Curl"],Legs:["Back Squat","Romanian Deadlift","Leg Press","Leg Curl","Standing Calf Raise","Plank"]};
 /* ===== Firebase config: paste yours here (see SETUP-FIREBASE.md). Leave empty to stay browser-only. ===== */
-const firebaseConfig={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
+const firebaseConfig={
+  apiKey: "AIzaSyAMZg4c6D52lV9z__6V1S4KYckSt07PoYE",
+  authDomain: "kasrat-workout-app.firebaseapp.com",
+  projectId: "kasrat-workout-app",
+  storageBucket: "kasrat-workout-app.firebasestorage.app",
+  messagingSenderId: "141919850467",
+  appId: "1:141919850467:web:088c7df2ae16c086cd1ad6"
+};
 const FB_VERSION="10.12.2";
 const CLOUD_ON=!!(firebaseConfig.apiKey&&firebaseConfig.projectId);
 let MODE=(()=>{if(!CLOUD_ON)return"local";try{const m=localStorage.getItem("wl_mode");return m=="firebase"||m=="local"?m:"both"}catch(e){return"both"}})();
