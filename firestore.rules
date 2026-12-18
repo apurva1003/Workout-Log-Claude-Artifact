@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Only these emails may use the app. Edit this list, then Publish the rules.
+    function allowed() {
+      return request.auth != null
+        && request.auth.token.email in [
+          "you@example.com",
+          "friend@example.com"
+        ];
+    }
+
+    // Every signed-in, allowed person can only touch their OWN data under users/{their uid}
+    function mine(uid) {
+      return allowed() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+
+      // One document per logged workout
+      match /workouts/{id} {
+        allow read, delete: if mine(uid);
+        allow create, update: if mine(uid)
+          && request.resource.data.date is string
+          && request.resource.data.dur is number
+          && request.resource.data.items is list
+          && request.resource.data.items.size() <= 60;
+      }
+
+      // Small docs: exercise library, routines, settings/profile, active session
+      match /data/{doc} {
+        allow read, delete: if mine(uid);
+        allow write: if mine(uid)
+          && doc in ["library", "routines", "profile", "session"];
+      }
+    }
+
+    // Everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
