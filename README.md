@@ -194,3 +194,12 @@ Each address keeps its own data, so a fork starts empty. All GitHub Pages projec
 ## Built with
 
 Plain HTML, CSS and JavaScript in one file, with no frameworks or dependencies. Built with Claude.
+
+## Cloud sync (optional, Firebase)
+
+The app can also save your data to Firebase (email and password login) in addition to your browser. It is off until you add a Firebase config, so nothing changes if you skip it. Setup steps, Firestore rules and free-tier numbers are in [SETUP-FIREBASE.md](SETUP-FIREBASE.md).
+
+- Storage mode in Settings: Browser + Firebase, Firebase only, or Browser only.
+- Merge or Replace when restoring a JSON backup while signed in.
+- Data is stored per user, so each person only sees their own workouts.
+- On GitHub Pages, Backup JSON and Export CSV fall back to copyable text.
