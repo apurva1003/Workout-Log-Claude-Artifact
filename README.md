@@ -1,4 +1,4 @@
-# Workout Log
+# Kasrat
 
 A personal workout tracker that runs entirely in your browser. It is a single `index.html` file with no server, no sign-up and no external libraries. Your data stays on your device.
 

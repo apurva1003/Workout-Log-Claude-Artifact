@@ -1,5 +1,5 @@
-/* Workout Log service worker: offline app shell. Firestore/Auth API calls are never touched. */
-const V = "workoutlog-v1";
+/* Kasrat service worker: offline app shell. Firestore/Auth API calls are never touched. */
+const V = "kasrat-v1";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 const CACHEABLE = ["www.gstatic.com"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL))); self.skipWaiting(); });
