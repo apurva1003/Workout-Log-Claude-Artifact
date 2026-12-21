@@ -21,7 +21,7 @@ A personal workout tracker that runs entirely in your browser. It is a single `i
 
 ## Features
 
-The app has six tabs: **Home**, **Workouts**, **Routines**, **Analysis**, **History** and **Settings**.
+The app has six tabs: **Home**, **Exercises**, **Routines**, **Analysis**, **History** and **Settings**.
 
 ### 🏠 Home dashboard
 
@@ -36,12 +36,15 @@ The app has six tabs: **Home**, **Workouts**, **Routines**, **Analysis**, **Hist
   - Tap a day to see its workouts: name, place, time, duration, feeling, muscles and comments. **Show more** expands to every exercise, set and sets-per-muscle bar.
   - **Edit** and **Delete** each workout from here, with **Cancel** and **Undo** for deletes.
   - **＋ Log workout here** adds a workout for that past date, and **Mark as rest day** marks it as rest.
-- **This week:**
-  - A front-and-back body diagram shaded by how much each muscle has been trained this week.
+- **This week** (with **Last wk**, **2 wks ago** and **3 wks ago** buttons to look back over the past 4 weeks, Monday to Sunday or your chosen week start):
+  - The date range and number of workouts in the selected week.
+  - A front-and-back body diagram shaded by how much each muscle was trained that week.
   - A bar per muscle, sorted from most sets to fewest, filling toward your weekly target. The dark part of each bar is primary sets and the light part is secondary sets.
-  - **Left to hit** lists the muscles not trained yet this week, or "None 🎉".
+  - **Left to hit** lists the muscles not trained yet this week, or "None 🎉". For past weeks it shows **Missed** instead.
 
-### 🏋️ Workouts (exercise library)
+### 🏋️ Exercises (exercise library)
+
+- **＋ New Exercise** at the top creates your own exercise: name, type (reps or timed), equipment, primary and secondary muscles (optional) and form cues.
 
 - **257 built-in exercises**, covering:
   - **Equipment:** barbell, dumbbell, kettlebell, machine, Smith machine, cable, band and bodyweight.
@@ -50,11 +53,11 @@ The app has six tabs: **Home**, **Workouts**, **Routines**, **Analysis**, **Hist
   - **CrossFit-style movements:** wall ball, box jump, GHD, toes-to-bar, thrusters and power cleans.
   - **Timed warm-ups, mobility drills, cool-downs and stretches.**
 - **Search with three filters**, usable alone or together:
-  - **Name:** free text. Every word typed must appear.
+  - **Name:** the "Search exercise by name" box. Every word typed must appear.
   - **Muscle:** chosen from a list of 12 groups, or "No target muscle".
   - **Equipment:** chosen from a list.
   - Up to 50 scrollable results, with a count of how many matched.
-- **Favourites:** tap ☆ to star an exercise. Favourites appear first in the Workouts tab, and first in other search lists when no filter is set.
+- **Favourites:** tap ☆ to star an exercise. Favourites appear first in the Exercises tab, and first in other search lists when no filter is set.
 - **Exercise page:**
   - A front and back body diagram highlighting primary muscles (dark) and secondary muscles (light).
   - Primary and secondary muscles, equipment, and whether it is timed.
@@ -71,11 +74,13 @@ The app has six tabs: **Home**, **Workouts**, **Routines**, **Analysis**, **Hist
 - **Create reusable routines:**
   - Give it a name and, optionally, a weekday.
   - Add exercises using the same search filters.
+  - **＋ New** next to the search box creates a brand-new exercise without leaving the routine. It's saved to your library and added to the routine.
   - Set target sets and reps (or minutes:seconds for timed exercises) for each exercise.
 - **Supersets and trisets:** give exercises the same group letter (A–D) and they run back to back.
 - **Drag to reorder:** use the ⠿ handle.
 - **Live muscle summary:** while you build a routine it shows the muscles targeted and how many sets each gets. Primary sets are dark, secondary sets are light, and a secondary set counts as ½. Each routine card also shows chips such as "Chest · 6 sets".
-- **Share a routine:** **Share** gives you plain text to copy and send to anyone.
+- **Routine card buttons:** ▶ **Start** at the bottom, and icon buttons at the top right: ✏️ edit, 🔗 share, 🗑️ delete.
+- **Share a routine:** 🔗 gives you plain text to copy and send to anyone.
 - **Import a routine:**
   - Go to **⬇ Import**, paste the shared text, preview it, then add it.
   - The text is checked before anything is loaded: format version, a checksum to catch edited or cut-off text, and limits on names, sets, reps, muscles and equipment. Errors are explained in plain language.
