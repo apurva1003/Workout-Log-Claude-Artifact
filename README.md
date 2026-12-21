@@ -33,7 +33,7 @@ The app has six tabs: **Home**, **Exercises**, **Routines**, **Analysis**, **His
 - **Calendar:**
   - 🟩 Green = workout done, 🟪 purple = rest day, 🟥 red = missed day. Missed days count only from when you started using the app.
   - Each day shows an emoji for how you felt after the workout.
-  - Tap a day to see its workouts: name, place, time, duration, feeling, muscles and comments. **Show more** expands to every exercise, set and sets-per-muscle bar.
+  - Tap a day to see its workouts: name, place, time, duration, feeling, muscles and comments. The small **Show more ▾** link expands to every exercise, set and sets-per-muscle bar. The edit and delete icons sit at the top right of each workout, and delete asks you to confirm.
   - **Edit** and **Delete** each workout from here, with **Cancel** and **Undo** for deletes.
   - **＋ Log workout here** adds a workout for that past date, and **Mark as rest day** marks it as rest.
 - **This week** (with **Last wk**, **2 wks ago** and **3 wks ago** buttons to look back over the past 4 weeks, Monday to Sunday or your chosen week start):
@@ -79,8 +79,8 @@ The app has six tabs: **Home**, **Exercises**, **Routines**, **Analysis**, **His
 - **Supersets and trisets:** give exercises the same group letter (A–D) and they run back to back.
 - **Drag to reorder:** use the ⠿ handle.
 - **Live muscle summary:** while you build a routine it shows the muscles targeted and how many sets each gets. Primary sets are dark, secondary sets are light, and a secondary set counts as ½. Each routine card also shows chips such as "Chest · 6 sets".
-- **Routine card buttons:** ▶ **Start** at the bottom, and icon buttons at the top right: ✏️ edit, 🔗 share, 🗑️ delete.
-- **Share a routine:** 🔗 gives you plain text to copy and send to anyone.
+- **Routine card buttons:** ▶ **Start** at the bottom, and icon buttons at the top right: edit (notepad and pencil), share (three connected dots) and delete (bin).
+- **Share a routine:** the share icon gives you plain text to copy and send to anyone.
 - **Import a routine:**
   - Go to **⬇ Import**, paste the shared text, preview it, then add it.
   - The text is checked before anything is loaded: format version, a checksum to catch edited or cut-off text, and limits on names, sets, reps, muscles and equipment. Errors are explained in plain language.
