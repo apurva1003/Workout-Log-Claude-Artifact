@@ -65,9 +65,10 @@ The app has six tabs: **Home**, **Exercises**, **Routines**, **Analysis**, **His
 - **Exercise page:** tap an exercise name anywhere in the app (routines, live workout, search lists, history, dashboard, analysis) to open it. Closing it takes you back to where you were. In search lists, tap **＋** or the rest of the row to add the exercise.
   - A front and back body diagram highlighting primary muscles (dark) and secondary muscles (light).
   - Primary and secondary muscles, equipment, and whether it is timed.
-  - **📈 Show progress:** a line chart of volume over the last 30 workouts that included this exercise, with first, latest and best values. Tap the chart to see any workout. Exercises without weight show total reps, and timed ones show total time.
-  - **Last 10 sessions:** a bar graph of volume per session, with the date, sets and total reps under each bar.
-  - **First logged session:** date, sets, reps, volume and every set of the first time you did it.
+  - **📈 Show progress** opens a box with:
+    - A line chart of volume over the last 30 workouts that included this exercise, with first, latest and best values. Tap the chart to see any workout. Exercises without weight show total reps, and timed ones show total time.
+    - **Last 10 sessions:** a bar graph of volume per session, with the date, sets and total reps under each bar.
+    - **First logged session:** date, sets, reps, volume and every set of the first time you did it.
   - **How to do it:** step-by-step form cues.
 - **Add or edit exercises:**
   - Name, type (sets × reps or timed) and equipment.
