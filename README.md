@@ -27,6 +27,10 @@ The app has six tabs: **Home**, **Exercises**, **Routines**, **Analysis**, **His
 
 - **Start routine:** opens your routines, with the one scheduled for today on top. **Resume** continues a workout in progress, and **✕ Cancel** discards it.
 - **Rest day:** marks today as a rest day.
+- **Animated figure:** drawn in your accent colour.
+  - After a workout, it flexes each muscle group you trained today, one by one, from most sets to fewest. It turns around for back, traps, triceps, glutes and hamstrings.
+  - With no workout logged today, it sits and meditates.
+  - It stays still if your device is set to reduce motion.
 - **Motivational quote:** a line you write yourself, shown at the top.
 - **Backup alert:** a red **Backup needed now** card with a **Create backup** button when your last backup is more than 7 days old.
 - **Streak tracker:** your current and best streak of consecutive workout days. Rest days keep the streak alive but are not counted in it.
@@ -58,10 +62,11 @@ The app has six tabs: **Home**, **Exercises**, **Routines**, **Analysis**, **His
   - **Equipment:** chosen from a list.
   - Up to 50 scrollable results, with a count of how many matched.
 - **Favourites:** tap ☆ to star an exercise. Favourites appear first in the Exercises tab, and first in other search lists when no filter is set.
-- **Exercise page:**
+- **Exercise page:** tap an exercise name anywhere in the app (routines, live workout, search lists, history, dashboard, analysis) to open it. Closing it takes you back to where you were. In search lists, tap **＋** or the rest of the row to add the exercise.
   - A front and back body diagram highlighting primary muscles (dark) and secondary muscles (light).
   - Primary and secondary muscles, equipment, and whether it is timed.
-  - **Progress · last 10 sessions:** a bar graph of volume per session, with the date, sets and total reps under each bar.
+  - **📈 Show progress:** a line chart of volume over the last 30 workouts that included this exercise, with first, latest and best values. Tap the chart to see any workout. Exercises without weight show total reps, and timed ones show total time.
+  - **Last 10 sessions:** a bar graph of volume per session, with the date, sets and total reps under each bar.
   - **First logged session:** date, sets, reps, volume and every set of the first time you did it.
   - **How to do it:** step-by-step form cues.
 - **Add or edit exercises:**
@@ -129,7 +134,7 @@ The app has six tabs: **Home**, **Exercises**, **Routines**, **Analysis**, **His
   - Record weight, waist, chest, arm and thigh.
   - See a trend line for any of them, with the change from first to last entry.
 - **Consistency heatmap:**
-  - A GitHub-style grid for the last 3 or 6 months.
+  - A GitHub-style grid for the last 1, 3 or 6 months. The 1-month view shows the date in each square.
   - Each square is shaded by that day's duration and volume. Hover over one (or long-press on some phones) for details.
 - **Duration and density:** for your last 12 sessions, bars show minutes per session and a line shows training density (volume ÷ minutes), with the average and best.
 - **Push / Pull / Legs balance (30 days):**
