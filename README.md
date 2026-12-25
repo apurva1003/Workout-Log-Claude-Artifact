@@ -30,7 +30,7 @@ The app has six tabs: **Home**, **Exercises**, **Routines**, **Analysis**, **His
 - **Animated figure:** drawn in your accent colour.
   - After a workout, it flexes each muscle group you trained today, one by one, from most sets to fewest. It turns around for back, traps, triceps, glutes and hamstrings.
   - With no workout logged today, it sits and meditates.
-  - It stays still if your device is set to reduce motion.
+  - **⏸ Pause / ▶ Play animation** under the figure turns the movement off or on, and each device remembers its own choice. Until you choose, it holds still poses if the device has Reduce Motion turned on (common on iPhone).
 - **Motivational quote:** a line you write yourself, shown at the top.
 - **Backup alert:** a red **Backup needed now** card with a **Create backup** button when your last backup is more than 7 days old.
 - **Streak tracker:** your current and best streak of consecutive workout days. Rest days keep the streak alive but are not counted in it.

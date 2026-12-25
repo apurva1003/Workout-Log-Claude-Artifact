@@ -687,7 +687,12 @@ Traps:[{bk:1,ua:8,fa:3},{bk:1,ua:8,fa:3,sh:6}],Back:[{bk:1,ua:142,fa:172},{bk:1,
 let MT={key:"",t0:0,cur:null,raf:0,last:0};
 const mateM=()=>Object.entries(load(S.logs.filter(l=>l.date==TD()).flatMap(l=>l.items))).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
 const ME=["lgL","lgR","shL","shR","ftL","ftR","tor","nk","trp","bkL","bkR","glL","glR","cor","chL","chR","hdd","uaL","uaR","dlL","dlR","faL","faR","hnL","hnR"];
-function mateCard(){const m=mateM(),any=S.logs.some(l=>l.date==TD()),rs=S.rest.includes(TD());return`<div class=c style=text-align:center><svg id=mate viewBox="-62 -10 124 128" style="width:100%;max-width:300px;height:230px" role=img aria-label="${m.length?"Figure flexing the muscles you trained today: "+m.map(x=>x[0]).join(", "):"Figure sitting and meditating"}"><g id=aura></g><ellipse id=shd cx=0 cy=113 rx=26 ry=3 fill="var(--bd)"/><g id=bod>${ME.map(k=>k=="tor"||k=="cor"?`<rect data-k=${k} />`:`<ellipse data-k=${k} />`).join("")}<path id=abs fill=none stroke="var(--cd)" stroke-width=1.1 stroke-linecap=round /></g></svg><div id=mcap style=font-weight:600>${m.length?"&nbsp;":any?"Workout done, no target muscles":rs?"Rest day":"No workout yet today"}</div><div id=msub class=mu>${m.length?"&nbsp;":"Breathe in… and out"}</div></div>`}
+/* play/pause is remembered per device; without a choice, follow the phone's Reduce Motion setting */
+const mStill=()=>{const p=lget("wl_mot");return p?p=="0":matchMedia("(prefers-reduced-motion: reduce)").matches};
+const mBtn=()=>mStill()?"▶ Play animation":"⏸ Pause";
+function mTog(){lset("wl_mot",mStill()?"1":"0");MT.cur=null;const b=$("#mtg");if(b)b.textContent=mBtn();mWake()}
+function mWake(){cancelAnimationFrame(MT.raf);MT.raf=0;mateGo()}
+function mateCard(){const m=mateM(),any=S.logs.some(l=>l.date==TD()),rs=S.rest.includes(TD());return`<div class=c style=text-align:center><svg id=mate viewBox="-62 -10 124 128" style="width:100%;max-width:300px;height:230px" role=img aria-label="${m.length?"Figure flexing the muscles you trained today: "+m.map(x=>x[0]).join(", "):"Figure sitting and meditating"}"><g id=aura></g><ellipse id=shd cx=0 cy=113 rx=26 ry=3 fill="var(--bd)"/><g id=bod>${ME.map(k=>k=="tor"||k=="cor"?`<rect data-k=${k} />`:`<ellipse data-k=${k} />`).join("")}<path id=abs fill=none stroke="var(--cd)" stroke-width=1.1 stroke-linecap=round /></g></svg><div id=mcap style=font-weight:600>${m.length?"&nbsp;":any?"Workout done, no target muscles":rs?"Rest day":"No workout yet today"}</div><div id=msub class=mu>${m.length?"&nbsp;":"Breathe in… and out"}</div><a href=# id=mtg class=lk onclick="mTog();return false">${mBtn()}</a></div>`}
 function mateDraw(P,act,pump,tr,sit){const g=$("#bod");if(!g)return;const E={};g.querySelectorAll("[data-k]").forEach(e=>E[e.dataset.k]=e);
 const mix=x=>`color-mix(in srgb,var(--ac) ${Math.round(x)}%,var(--cd))`,col=k=>k&&k==act?mix(72+28*pump):mix(k&&tr[k]?60:sit?55:38),big=k=>k==act?1+.24*pump:1;
 const el=(k,x,y,rx,ry,a,f)=>{const e=E[k];if(rx<=0){e.style.display="none";return}e.style.display="";e.setAttribute("rx",rx);e.setAttribute("ry",ry);e.setAttribute("transform",`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${a.toFixed(1)})`);e.style.fill=f};
@@ -708,8 +713,8 @@ rc("tor",-15*P.tw,ty-6,30*P.tw,hy+3-ty+6,9,mix(sit?36:24));const ch=hy-1-(ty+15.
 el("trp",0,ty-2-P.sh*.6,bk?11*big("Traps"):0,5*big("Traps"),0,col("Traps"));el("nk",0,ty-7,3.4,4,0,mix(sit?44:30));el("hdd",0,ty-14-(bk?0:0)+P.cr*.35,6.4,7,0,mix(sit?55:38));
 const ab=$("#abs");if(!bk&&act=="Core"){const y=ty+15.5,h=Math.max(8,ch);ab.setAttribute("d",`M0 ${y+3}V${y+h-3}M-7 ${y+h*.33}H7M-7 ${y+h*.64}H7`);ab.setAttribute("opacity",pump*.9)}else ab.setAttribute("opacity",0);
 $("#shd").setAttribute("rx",sit?34-P.br*1.5:22+P.st)}
-function mateTick(now){MT.raf=0;const sv=$("#mate");if(!sv)return;MT.raf=requestAnimationFrame(mateTick);if(now-MT.last<30)return;const dt=Math.min(.2,(now-MT.last)/1000);MT.last=now;
-const m=MT.m,still=matchMedia("(prefers-reduced-motion: reduce)").matches,t=(now-MT.t0)/1000;
+function mateTick(now){MT.raf=0;const sv=$("#mate");if(!sv)return;MT.raf=requestAnimationFrame(mateTick);if(now-MT.last<24)return;const dt=Math.min(.2,(now-MT.last)/1000);MT.last=now;
+const m=MT.m,still=mStill(),t=Math.max(0,(now-MT.t0)/1000);
 if(!m.length){const b=still?0:Math.sin(t*Math.PI*2/6);mateDraw({...PZ,br:-2-2*b,tw:1+.025*b},"",0,{},1);
 $("#aura").innerHTML=still?"":[0,1,2].map(i=>{const q=((t/6)+i/3)%1;return`<circle cx=0 cy=68 r="${(26+q*34).toFixed(1)}" fill=none stroke="var(--ac)" stroke-width=1 opacity="${(.35*Math.sin(Math.PI*q)).toFixed(2)}"/>`}).join("");const s=$("#msub"),x=Math.cos(t*Math.PI*2/6)>0?"Breathe in…":"…and out";if(!still&&s.textContent!=x)s.textContent=x;return}
 const D=4.4,i=Math.floor(t/D)%m.length,k=m[i][0],q=t%D/D*2,rep=Math.floor(q),p=still?1:Math.min(1,Math.max(0,1.35*(.5-.5*Math.cos(2*Math.PI*(q%1)))-.15)),[a,b]=POSE[k]||[{},{}],tg={};
@@ -727,5 +732,5 @@ function rmod(){if(!MD||!MD.startsWith("<!--iv-->")){IV=null;MBK=null}$("#mod").
 setInterval(()=>{const e=$("#el");if(e&&S.sess){const m=Math.floor((Date.now()-S.sess.start)/1000);e.textContent=Math.floor(m/60)+":"+pad(m%60)}const t=$("#tmr");if(t&&tm)t.textContent="■ "+Math.round((Date.now()-tm.t0)/1000)+"s"},500);
 render();
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-cloudStart();addEventListener("visibilitychange",()=>{if(document.hidden&&CL.ready)cloudPush()});addEventListener("online",cloudUI);addEventListener("offline",cloudUI);
+cloudStart();addEventListener("visibilitychange",()=>{if(document.hidden){if(CL.ready)cloudPush()}else mWake()});addEventListener("pageshow",mWake);addEventListener("online",cloudUI);addEventListener("offline",cloudUI);
 </script></body></html>
