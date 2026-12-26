@@ -188,7 +188,7 @@ Restoring a backup **replaces** everything on that device. Restore checks the fi
 1. On the old one, go to **Settings → Backup JSON**.
 2. On the new one, go to **Settings → Restore** and choose the file.
 
-> On GitHub Pages, **Backup JSON** and **Export CSV** show the data as text to copy, because file downloads were built for the Claude app. Copy the text into a `.json` or `.csv` file to keep it.
+> **Backup JSON** and **Export CSV** save a dated file, such as `kasrat-backup-2026-12-26_2241.json`, to your **Downloads** folder. If a browser blocks the download, the same screen lets you copy the data as text.
 
 ---
 
@@ -213,4 +213,3 @@ The app can also save your data to Firebase (email and password login) in additi
 - Storage mode in Settings: Browser + Firebase, Firebase only, or Browser only.
 - Merge or Replace when restoring a JSON backup while signed in.
 - Data is stored per user, so each person only sees their own workouts.
-- On GitHub Pages, Backup JSON and Export CSV fall back to copyable text.
